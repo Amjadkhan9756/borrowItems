@@ -17,10 +17,17 @@ interface RegisterUserTypes {
 ) => {
     try {
         const { name, email, password } = req.body;
+        const secret = process.env.JWT_SECRET;
 
         if (!name || !email || !password) {
             return res.status(400).json({
                 message: "Name, email, and password are required"
+            });
+        }
+
+        if (!secret) {
+            return res.status(500).json({
+                message: "JWT_SECRET is not configured"
             });
         }
 
@@ -45,7 +52,7 @@ interface RegisterUserTypes {
         // Generate JWT Token
         const token = jwt.sign(
             { userId: newUser._id },
-            process.env.JWT_SECRET as string,
+            secret,
             { expiresIn: '7d' }
         );
 
@@ -68,5 +75,54 @@ interface RegisterUserTypes {
     }
 };
 
+export const loginUser = async (
+    req: Request<{}, {}, { email?: string; password?: string }>,
+    res: Response
+) => {
+    try {
+        const { email, password } = req.body;
+
+        if (!email || !password) {
+            return res.status(400).json({
+                message: "Email and password are required"
+            });
+        }
+
+        const secret = process.env.JWT_SECRET;
+        if (!secret) {
+            return res.status(500).json({
+                message: "JWT_SECRET is not configured"
+            });
+        }
+
+        const user = await authModel.findOne({ email });
+        if (!user || !(await bcrypt.compare(password, user.password))) {
+            return res.status(401).json({
+                message: "Invalid email or password"
+            });
+        }
+
+        const token = jwt.sign(
+            { userId: user._id },
+            secret,
+            { expiresIn: '7d' }
+        );
+
+        return res.status(200).json({
+            message: "Login successful",
+            token,
+            user: {
+                id: user._id,
+                name: user.name,
+                email: user.email
+            }
+        });
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({
+            message: "Internal server error"
+        });
+    }
+};
 
 export default registerUser;
