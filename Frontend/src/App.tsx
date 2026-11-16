@@ -35,7 +35,7 @@ function App() {
     () => Boolean(localStorage.getItem('token')),
   );
 
-  function handleAuthenticated(token: string) {
+  function handleAuthenticated(token:string) {
     localStorage.setItem('token', token);
     setIsAuthenticated(true);
   }
@@ -48,20 +48,8 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route
-          path="/"
-          element={<Navigate to={isAuthenticated ? '/home' : '/login'} replace />}
-        />
-        <Route
-          path="/login"
-          element={
-            isAuthenticated ? (
-              <Navigate to="/home" replace />
-            ) : (
-              <Login onAuthenticated={handleAuthenticated} />
-            )
-          }
-        />
+        <Route path="/" element={<Navigate to={isAuthenticated ? '/home' : '/login'} replace />}/>
+        <Route path="/login" element={isAuthenticated ? (<Navigate to="/home" replace />) : (<Login onAuthenticated={handleAuthenticated} />)}/>
         <Route
           path="/register"
           element={
@@ -73,11 +61,8 @@ function App() {
           }
         />
 
-        <Route
-          element={
-            isAuthenticated ? <ProtectedLayout /> : <Navigate to="/login" replace />
-          }
-        >
+        <Route element={isAuthenticated ? <ProtectedLayout /> : <Navigate to="/login" replace />}>
+
           <Route path="/home" element={<Home />} />
           <Route path="/items" element={<Items />} />
           <Route path="/chat" element={<Chat />} />
@@ -86,6 +71,7 @@ function App() {
           <Route path="/signout" element={<SignOut onSignOut={handleSignOut} />} />
           <Route path="/profile" element={<div>Profile Page</div>} />
           <Route path="/youritems" element={<div>Your Items Page</div>} />
+
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
