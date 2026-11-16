@@ -1,15 +1,39 @@
 
-
-import type { FC } from 'react';
+import axios from 'axios';
+import { useState, type FC } from 'react';
 
 type RegisterProps = {
   onAuthenticated: (token: string) => void;
 };
 
-const Register: FC<RegisterProps> = () => {
+interface User {
+  name: string;
+  email: string;
+  password: string;
+  number: string;
+}
+
+const Register: FC<RegisterProps> = ({ onAuthenticated }) => {
+
+
+
+  const formHandler = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+  
+    try {
+    } catch (error) {
+      
+    }
+  };
+
   return (
     <>
-      <h1>register</h1>
+      <div>
+        <form >
+
+        </form>
+      </div>
     </>
   );
 };

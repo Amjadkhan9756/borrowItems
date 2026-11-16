@@ -1,14 +1,32 @@
 
-import type { FC } from 'react';
+import axios from 'axios';
+import { useState, type FC } from 'react';
 
 type LoginProps = {
   onAuthenticated: (token: string) => void;
 };
 
-const Login: FC<LoginProps> = () => {
+interface User {
+  email: string;
+  password: string;
+}
+
+const Login: FC<LoginProps> = ({ onAuthenticated }) => {
+
+
+
+
   return (
     <>
-      <h1>Login</h1>
+      <div>
+        <form >
+
+
+
+
+
+        </form>
+      </div>
     </>
   );
 };
