@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom';
 function Leftsidebar() {
     return (
         <>
-            <aside className="left-0 top-0 min-h-screen w-56 bg-gray-800 p-4 text-white">
+            <aside className="min-h-screen w-56 shrink-0 bg-gray-800 p-4 text-white">
                 <ul className="space-y-4">
                     <li>
                         <NavLink to="/">Home</NavLink>
