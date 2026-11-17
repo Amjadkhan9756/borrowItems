@@ -10,23 +10,21 @@ function Leftsidebar() {
 
                     </li>
                     <li>
-                        <NavLink to="/items">Items </NavLink>
-                    </li>
-                    <li>
-                        <NavLink to="/chat">Chat</NavLink>
-                    </li>
-                    <li>
                         <NavLink to="/additem">Add Item</NavLink>
                     </li>
                     <li>
                         <NavLink to="/yourorder">Your Orders</NavLink>
+                    </li>
+
+                    <li>
+                        <NavLink to="/chat">Chat</NavLink>
                     </li>
                     <li>
                         <NavLink to="/signout">Sign Out</NavLink>
                     </li>
                 </ul>
 
-        </aside >
+            </aside >
 
         </>
     )

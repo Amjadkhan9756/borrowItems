@@ -4,7 +4,6 @@ import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom';
 import Footer from './Footer.tsx';
 import Navbar from './Navbars/Navbar.tsx';
 import Home from './pages/Home.tsx';
-import Items from './pages/Items.tsx';
 import Chat from './pages/Chats.tsx';
 import AddItem from './pages/Additems.tsx';
 import YourOrders from './pages/YourOrder.tsx';
@@ -43,7 +42,6 @@ function App() {
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="home" element={<Home />} />
-          <Route path="items" element={<Items />} />
           <Route path="chat" element={<Chat />} />
           <Route path="additem" element={<AddItem />} />
           <Route path="yourorder" element={<YourOrders />} />
