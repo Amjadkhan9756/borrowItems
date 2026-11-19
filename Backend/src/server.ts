@@ -1,12 +1,17 @@
+//items-->pament->Location -->Order-->Massage
+
 import express from 'express';
 import dotenv from 'dotenv';
 dotenv.config();
 import connectDB from './config/db.js';
 import authRouter from "./router/auth.router.js";
-
-
+import cors from "cors"
 
 const app = express();
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true
+}));
 connectDB();
 app.use(express.json());
 

@@ -1,8 +1,14 @@
 import express from "express";
-import profileController from "../controllers/profile.controller.js";
+import {createProfile,updateUserProfile} from "../controllers/profile.controller.js";
+import upload from "../middleware/multer.js";
+import { getUserUpdateProfile } from "../controler/profile.controller.js";
+const router = express.Router();
 
-const route = express.Router();
-
-route.get("/api/auth/profile", profileController);
-
-export default route;
+router.get("/profile", createProfile);
+router.put(
+    "/updateUserProfile",
+    upload.single("image"),
+    updateUserProfile
+);
+router.get("/UserUpdateProfile",getUserUpdateProfile)
+export default router;

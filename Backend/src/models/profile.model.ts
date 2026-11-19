@@ -5,6 +5,7 @@ interface Profile {
     bio: string;
     profilePicture: string;
     profilePicturePublicId: string;
+    profession:string
 }
 
 const profileSchema = new mongoose.Schema<Profile>({
@@ -27,6 +28,11 @@ const profileSchema = new mongoose.Schema<Profile>({
         type: String,
         default: "",
     },
+    profession:{
+        type:String,
+        require:true,
+
+    }
 }, { timestamps: true });
 
 const profileModel = mongoose.model("Profile", profileSchema);
