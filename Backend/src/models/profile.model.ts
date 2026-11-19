@@ -5,8 +5,28 @@ interface Profile {
     bio: string;
     profilePicture: string;
     profilePicturePublicId: string;
-    profession:string
+    profession:string,
+    education:string,
 }
+
+const educationSchema = new mongoose.Schema({
+    school: {
+        type: String,
+        default: '',
+    },
+    degree: {
+        type: String,
+        default: '',
+    },
+    fieldOfStudy: {
+        type: String,
+        default: ''
+    },
+    fieldStudy: {
+        type: String,
+        default: ''
+    }
+});
 
 const profileSchema = new mongoose.Schema<Profile>({
     userId: {
@@ -27,6 +47,10 @@ const profileSchema = new mongoose.Schema<Profile>({
     profilePicturePublicId: {
         type: String,
         default: "",
+    },
+    education:{
+        type:[educationSchema],
+        default:" "
     },
     profession:{
         type:String,

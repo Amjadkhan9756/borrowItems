@@ -10,7 +10,6 @@ import YourOrders from './pages/YourOrder.tsx';
 import SignOut from './pages/SingOut.tsx';
 import Login from './pages/Login.tsx';
 import Register from './pages/Register.tsx';
-import Leftsidebar from './Navbars/Leftsidebar.tsx';
 import Rightsidebar from './Navbars/Rightsidebar.tsx';
 import NewNavbar from './Navbars/NewNavbar.tsx';
 
@@ -21,7 +20,6 @@ function Layout() {
       <NewNavbar/>
 
       <div className="flex">
-        <Leftsidebar />
 
         <main className="min-w-0 flex-1 p-4">
           <Outlet />
