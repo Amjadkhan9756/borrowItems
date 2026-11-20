@@ -10,7 +10,7 @@ function Sidebar() {
         }`;
 
     return (
-        <aside className="w-full shrink-0 border-b border-slate-200 bg-white p-3 md:min-h-screen md:w-56 md:border-b-0 md:border-r md:p-5">
+        <aside className="w-full  shrink-0 border-b border-slate-200 bg-white p-3 md:min-h-screen md:w-56 md:border-b-0 md:border-r md:p-5">
             <p className="mb-2 hidden px-3 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400 md:block">
                 Account
             </p>

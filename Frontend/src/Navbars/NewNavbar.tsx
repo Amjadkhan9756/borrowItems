@@ -17,7 +17,7 @@ export default function NewNavbar() {
   return (
     <nav className="relative z-40 border-b border-slate-200 bg-[#F8FAFC] px-4 py-3 sm:px-6">
       <div className="mx-auto max-w-[1440px]">
-        <div className="relative">
+        {/* <div className="relative">
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -36,7 +36,7 @@ export default function NewNavbar() {
             placeholder="Search items in your circle"
             className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-4 text-sm text-[#172033] shadow-sm outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-4 focus:ring-teal-700/10"
           />
-        </div>
+        </div> */}
 
         <div className="mt-3 flex items-center gap-2 overflow-x-auto pb-0.5">
           {categories.map((category) => {
