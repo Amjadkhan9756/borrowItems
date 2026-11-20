@@ -1,29 +1,30 @@
 
 import axios from 'axios';
-import { useState, type FC } from 'react';
+import { useState, type FC, type FormEvent } from 'react';
 
 type RegisterProps = {
   onAuthenticated: (token: string) => void;
 };
 
-interface User {
-  name: string;
-  email: string;
-  password: string;
-  number: string;
-}
+const inputClass =
+  'h-12 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all duration-200 hover:border-teal-400 focus:border-teal-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-teal-500/10';
+
+const labelClass = 'text-sm font-semibold text-slate-700';
 
 const Register: FC<RegisterProps> = ({ onAuthenticated }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [number, setNumber] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  const formHandler = async (e: React.FormEvent<HTMLFormElement>) => {
+  const formHandler = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setError('');
+    setLoading(true);
 
     const formData = new FormData();
-
     formData.append('name', name);
     formData.append('email', email);
     formData.append('password', password);
@@ -34,50 +35,139 @@ const Register: FC<RegisterProps> = ({ onAuthenticated }) => {
         'http://localhost:3000/auth/api/register',
         formData
       );
-
       onAuthenticated(res.data.token);
-
-    } catch (error) {
-      console.log(error);
+    } catch (err) {
+      const message = axios.isAxiosError(err)
+        ? err.response?.data?.message
+        : undefined;
+      setError(message ?? 'Could not create the account. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <>
-      <div>
-        <form onSubmit={formHandler}>
+    <main className="relative grid min-h-screen place-items-center overflow-hidden bg-gradient-to-br from-teal-50 via-white to-emerald-50 px-4 py-12">
+
+      {/* Background decoration */}
+      <div className="pointer-events-none absolute -left-32 -top-32 h-80 w-80 rounded-full bg-teal-200/30 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-emerald-200/30 blur-3xl" />
+
+      <form
+        onSubmit={formHandler}
+        className="relative z-10 flex w-full max-w-md flex-col gap-5 rounded-3xl border border-white/80 bg-white/90 px-7 py-9 shadow-2xl shadow-teal-900/10 backdrop-blur-xl sm:px-10"
+      >
+        {/* Heading */}
+        <div className="mb-2 text-center">
+          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-600 to-emerald-500 text-2xl font-bold text-white shadow-lg shadow-teal-600/20">
+            B
+          </div>
+
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
+            Create your account
+          </h1>
+
+          <p className="mt-2 text-sm text-slate-500">
+            Join BorrowCircle and start sharing with your community.
+          </p>
+        </div>
+
+        {/* Full name */}
+        <div className="flex flex-col gap-2">
+          <label htmlFor="name" className={labelClass}>
+            Full name
+          </label>
           <input
-            type='text'
-            placeholder='Enter the name '
+            id="name"
+            type="text"
+            placeholder="Enter your full name"
+            autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            required
+            className={inputClass}
           />
+        </div>
 
+        {/* Email */}
+        <div className="flex flex-col gap-2">
+          <label htmlFor="email" className={labelClass}>
+            Email address
+          </label>
           <input
-            type='email'
-            placeholder='Enter the email'
+            id="email"
+            type="email"
+            placeholder="you@example.com"
+            autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            required
+            className={inputClass}
           />
+        </div>
 
+        {/* Phone */}
+        <div className="flex flex-col gap-2">
+          <label htmlFor="number" className={labelClass}>
+            Phone number
+          </label>
           <input
-            type='password'
-            placeholder='entert the password '
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-
-          <input
-            type='number'
-            placeholder='enter the number '
+            id="number"
+            type="tel"
+            placeholder="Enter your phone number"
+            autoComplete="tel"
             value={number}
             onChange={(e) => setNumber(e.target.value)}
+            required
+            className={inputClass}
           />
+        </div>
 
-          <button type='submit'>submit</button>
-        </form>
-      </div>
-    </>
+        {/* Password */}
+        <div className="flex flex-col gap-2">
+          <label htmlFor="password" className={labelClass}>
+            Password
+          </label>
+          <input
+            id="password"
+            type="password"
+            placeholder="Create a strong password"
+            autoComplete="new-password"
+            minLength={8}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            className={inputClass}
+          />
+          <span className="text-xs text-slate-400">
+            At least 8 characters.
+          </span>
+        </div>
+
+        {/* Error */}
+        {error && (
+          <p
+            role="alert"
+            className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          >
+            {error}
+          </p>
+        )}
+
+        {/* Submit */}
+        <button
+          type="submit"
+          disabled={loading}
+          className="mt-2 h-12 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-600 text-sm font-bold text-white shadow-lg shadow-teal-700/20 transition-all duration-200 hover:-translate-y-0.5 hover:from-teal-800 hover:to-emerald-700 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+        >
+          {loading ? 'Creating account...' : 'Create account'}
+        </button>
+
+        <p className="text-center text-xs text-slate-400">
+          By creating an account, you agree to use BorrowCircle responsibly.
+        </p>
+      </form>
+    </main>
   );
 };
 

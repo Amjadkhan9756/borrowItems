@@ -10,8 +10,9 @@ import YourOrders from './pages/YourOrder.tsx';
 import SignOut from './pages/SingOut.tsx';
 import Login from './pages/Login.tsx';
 import Register from './pages/Register.tsx';
-import Rightsidebar from './Navbars/Rightsidebar.tsx';
+import Sidebar from './Navbars/Sidebar.tsx';
 import NewNavbar from './Navbars/NewNavbar.tsx';
+import Profile from './pages/Profile.tsx';
 
 function Layout() {
   return (
@@ -19,13 +20,11 @@ function Layout() {
       <Navbar />
       <NewNavbar/>
 
-      <div className="flex">
-
-        <main className="min-w-0 flex-1 p-4">
+      <div className="flex flex-col md:flex-row">
+        <Sidebar />
+        <main className="min-w-0 flex-1 bg-slate-50/60 p-4 sm:p-6 lg:p-8">
           <Outlet />
         </main>
-
-        <Rightsidebar />
       </div>
 
       <Footer />
@@ -44,7 +43,7 @@ function App() {
           <Route path="additem" element={<AddItem />} />
           <Route path="yourorder" element={<YourOrders />} />
           <Route path="signout" element={<SignOut />} />
-          <Route path="profile" element={<div>Profile Page</div>} />
+          <Route path="profile" element={<Profile />} />
           <Route path="youritems" element={<div>Your Items Page</div>} />
         </Route>
 
