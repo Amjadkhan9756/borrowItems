@@ -1,4 +1,4 @@
-//auth-->Outh-->profile-->items-->pament->Location -->Order-->Massage
+//auth-->Outh-->profile-->items-->Location-->pament-->Order-->Massage
 
 import express from 'express';
 import dotenv from 'dotenv';

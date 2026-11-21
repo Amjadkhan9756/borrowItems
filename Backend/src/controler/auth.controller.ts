@@ -3,6 +3,8 @@ import authModel from '../models/auth.model.js';
 import type { Request, Response } from 'express';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
+import { oauth2client } from '../Config/googleConfig.js';
+import axios from "axios"
 
 interface RegisterUserTypes {
     name: string;
@@ -79,8 +81,19 @@ export const loginUser = async (
     req: Request<{}, {}, { email?: string; password?: string }>,
     res: Response
 ) => {
+    //it is using for adding Oauth in my project 
+    const {code} = req.body;
+    if(!code){
+        return res.status(400).json({
+            message:"Authorization code is required "
+        })
+    }
+    const googleRes = await oauth2client.getToken(code);
+
+    oauth2client.setCredentials(googleRes.tokens)
+    const userRes = await axios.get('https://www.googleapis.com/oauth2/v1/userinfo?alt=json&access_token=${googleRes.tokens.access_token}')
     try {
-        const { email, password } = req.body;
+        const { email, password } = userRes.data;
 
         if (!email || !password) {
             return res.status(400).json({
