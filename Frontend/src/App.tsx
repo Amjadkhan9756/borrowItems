@@ -22,7 +22,7 @@ function Layout() {
 
       <div className="flex flex-col md:flex-row">
         <Sidebar />
-        <main className="min-w-0 flex-1 bg-slate-50/60 p-4 sm:p-6 lg:p-8">
+        <main className="min-w-0 flex-1 bg-[#fdfefe] px-6 py-6 md:px-8 lg:px-10">
           <Outlet />
         </main>
       </div>

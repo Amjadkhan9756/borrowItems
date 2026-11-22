@@ -4,7 +4,7 @@ import { useState, type FC, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 
 type LoginProps = {
-  onAuthenticated: (token: string) => void;
+  onAuthenticated?: (token: string) => void;
 };
 
 const inputClass =
@@ -31,7 +31,7 @@ const Login: FC<LoginProps> = ({ onAuthenticated }) => {
         formData
       );
 
-      onAuthenticated(res.data.token);
+      onAuthenticated?.(res.data.token);
     } catch (err) {
       const message = axios.isAxiosError(err)
         ? err.response?.data?.message

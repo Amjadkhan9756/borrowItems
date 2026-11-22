@@ -138,4 +138,17 @@ export const loginUser = async (
     }
 };
 
+export const signOut = async (req: Request, res: Response) => {
+    try {
+        return res.status(200).json({
+            message: "signOut successFully"
+        });
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json({
+            message: "Internal server error"
+        });
+    }
+};
+
 export default registerUser;
