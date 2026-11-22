@@ -4,7 +4,7 @@ import mongoose from "mongoose";
 interface Auth {
     name: string;
     email: string;
-    password: string;
+    password?: string;
     number?: number;
 
 }
@@ -20,7 +20,7 @@ const authSchema = new mongoose.Schema<Auth>({
     },
     password: {
         type: String,
-        required: true
+        required: false
     },
     number: {
         type: Number,

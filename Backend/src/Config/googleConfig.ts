@@ -1,7 +1,7 @@
 // this is for adding oauth in my project 
 
 
-import {google} from "googleapis";
+import {google} from "googleapis";//for this we have to go googleapis npm 
 import dotenv from "dotenv";
 
 dotenv.config();
@@ -12,8 +12,6 @@ const GOOGLE_CLIENT_SECRET=process.env.GOOGLE_CLIENT_SECRET;
 export const oauth2client = new google.auth.OAuth2(
     GOOGLE_CLIENT_ID,
     GOOGLE_CLIENT_SECRET,
-    "authmessage"
-
-
+    "postmessage"
 )
 

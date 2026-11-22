@@ -1,7 +1,8 @@
 
 import axios from 'axios';
 import { useState, type FC, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useGoogleLogin } from '@react-oauth/google';
 
 type LoginProps = {
   onAuthenticated?: (token: string) => void;
@@ -11,27 +12,65 @@ const inputClass =
   'h-12 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all duration-200 hover:border-teal-400 focus:border-teal-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-teal-500/10';
 
 const Login: FC<LoginProps> = ({ onAuthenticated }) => {
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+
+  const finishLogin = (token: string) => {
+    localStorage.setItem('token', token);
+    onAuthenticated?.(token);
+    navigate('/home');
+  };
+
+  const googleLogin = useGoogleLogin({
+    flow: 'auth-code',
+    scope: 'openid email profile',
+    onSuccess: async ({ code }) => {
+      setError('');
+      setLoading(true);
+
+      try {
+        const res = await axios.post(
+          'http://localhost:3000/auth/api/google',
+          { code }
+        );
+
+        if (typeof res.data.token !== 'string') {
+          throw new Error('The server did not return an authentication token.');
+        }
+
+        finishLogin(res.data.token);
+      } catch (err) {
+        const message = axios.isAxiosError(err)
+          ? err.response?.data?.message
+          : undefined;
+
+        setError(message ?? 'Unable to sign in with Google.');
+      } finally {
+        setLoading(false);
+      }
+    },
+    onError: () => setError('Google sign-in failed. Please try again.'),
+  });
 
   const formHandler = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError('');
     setLoading(true);
 
-    const formData = new FormData();
-    formData.append('email', email);
-    formData.append('password', password);
-
     try {
       const res = await axios.post(
         'http://localhost:3000/auth/api/login',
-        formData
+        { email, password }
       );
 
-      onAuthenticated?.(res.data.token);
+      if (typeof res.data.token !== 'string') {
+        throw new Error('The server did not return an authentication token.');
+      }
+
+      finishLogin(res.data.token);
     } catch (err) {
       const message = axios.isAxiosError(err)
         ? err.response?.data?.message
@@ -123,6 +162,21 @@ const Login: FC<LoginProps> = ({ onAuthenticated }) => {
           className="mt-2 h-12 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-600 text-sm font-bold text-white shadow-lg shadow-teal-700/20 transition-all duration-200 hover:-translate-y-0.5 hover:from-teal-800 hover:to-emerald-700 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
         >
           {loading ? 'Logging in...' : 'Login to your account'}
+        </button>
+
+        <div className="flex items-center gap-3 text-xs text-slate-400">
+          <div className="h-px flex-1 bg-slate-200" />
+          <span>OR</span>
+          <div className="h-px flex-1 bg-slate-200" />
+        </div>
+
+        <button
+          type="button"
+          onClick={() => googleLogin()}
+          disabled={loading}
+          className="h-12 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          Continue with Google
         </button>
 
         {/* Register link */}
