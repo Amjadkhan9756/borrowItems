@@ -18,11 +18,11 @@ function Layout() {
   return (
     <>
       <Navbar />
-      <NewNavbar/>
-
-      <div className="flex flex-col md:flex-row">
+      <NewNavbar />
+      <div className="flex flex-col lg:flex-row">
         <Sidebar />
-        <main className="min-w-0 flex-1 bg-[#fdfefe] px-6 py-6 md:px-8 lg:px-10">
+
+        <main className="min-w-0 flex-1 bg-[#fdfefe] px-4 py-5 pb-24 sm:px-6 lg:px-10 lg:py-6 lg:pb-6">
           <Outlet />
         </main>
       </div>

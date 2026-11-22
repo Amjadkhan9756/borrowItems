@@ -1,17 +1,30 @@
 
-import { Box, Heart, UserRound } from "lucide-react";
+import { Box, Heart, Menu, UserRound, X } from "lucide-react";
 import { NavLink } from "react-router-dom";
+import { useState } from "react";
 
 function Sidebar() {
+    const [isOpen, setIsOpen] = useState(false);
     const linkStyle = ({ isActive }: { isActive: boolean }) =>
-        `flex items-center gap-3 border-l-2 px-3 py-2 text-[13px] font-medium transition-colors duration-200 ${
-            isActive
-                ? "border-[#007F73] bg-slate-50 text-[#007F73]"
-                : "border-transparent text-slate-600 hover:text-[#172033]"
+        `flex items-center gap-3 border-l-2 px-3 py-2 text-[13px] font-medium transition-colors duration-200 ${isActive
+            ? "border-[#007F73] bg-slate-50 text-[#007F73]"
+            : "border-transparent text-slate-600 hover:text-[#172033]"
         }`;
 
     return (
-        <aside className="w-full shrink-0 border-b border-slate-200 bg-white px-5 py-5 md:min-h-[calc(100vh-110px)] md:w-[200px] md:border-b-0 md:border-r">
+        <aside className="w-full shrink-0 border-b border-slate-200 bg-white lg:min-h-[calc(100vh-110px)] lg:w-[200px] lg:border-b-0 lg:border-r">
+            <div className="px-4 py-3 lg:hidden">
+                <button
+                    type="button"
+                    aria-label={isOpen ? "Close sidebar" : "Open sidebar"}
+                    aria-expanded={isOpen}
+                    onClick={() => setIsOpen((open) => !open)}
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition-colors hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007F73]"
+                >
+                    {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                </button>
+            </div>
+            <div className={`${isOpen ? "block" : "hidden"} px-4 pb-4 lg:block lg:px-5 lg:py-5`}>
             <p className="mb-2 text-[12px] font-medium text-slate-600">Account</p>
             <ul className="space-y-1">
                 <li>
@@ -51,6 +64,7 @@ function Sidebar() {
             <div className="mt-2 flex justify-between text-[10px] text-slate-500">
                 <span>1 km</span>
                 <span>Within 10 km</span>
+            </div>
             </div>
         </aside>
     );
