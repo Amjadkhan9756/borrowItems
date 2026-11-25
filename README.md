@@ -44,7 +44,7 @@ BorrowCircle/
 │   │   ├── controllers/
 │   │   ├── routes/
 │   │   ├── middleware/
-│   │   └── index.ts
+│   │   └── server.ts
 │   └── package.json
 │
 ├── .gitignore
