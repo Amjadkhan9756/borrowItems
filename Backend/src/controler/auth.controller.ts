@@ -12,17 +12,57 @@ interface RegisterUserTypes {
     number: string;
 }
 
+const disposableEmailDomains = new Set([
+    "10minutemail.com",
+    "disposablemail.com",
+    "getnada.com",
+    "guerrillamail.com",
+    "mailinator.com",
+    "temp-mail.org",
+    "throwawaymail.com",
+    "yopmail.com"
+]);
+
+const isValidEmail = (email: string) =>
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+const isDisposableEmail = (email: string) => {
+    const domain = email.split("@")[1]?.toLowerCase();
+    return domain !== undefined && disposableEmailDomains.has(domain);
+};
+
  const registerUser = async (
     req: Request<{}, {}, RegisterUserTypes>,
     res: Response
 ) => {
     try {
-        const { name, email, password } = req.body;
+        const { name, password } = req.body;
+        const email = typeof req.body.email === "string"
+            ? req.body.email.trim().toLowerCase()
+            : "";
         const secret = process.env.JWT_SECRET;
 
         if (!name || !email || !password) {
             return res.status(400).json({
                 message: "Name, email, and password are required"
+            });
+        }
+
+        if (!isValidEmail(email)) {
+            return res.status(400).json({
+                message: "Please provide a valid email address"
+            });
+        }
+
+        if (isDisposableEmail(email)) {
+            return res.status(400).json({
+                message: "Please use a non-temporary email address"
+            });
+        }
+
+        if (typeof password !== "string" || password.length < 8 || !/[A-Za-z]/.test(password)) {
+            return res.status(400).json({
+                message: "Password must be at least 8 characters and include at least one letter"
             });
         }
 
@@ -81,11 +121,20 @@ export const loginUser = async (
     res: Response
 ) => {
     try {
-        const { email, password } = req.body;
+        const { password } = req.body;
+        const email = typeof req.body.email === "string"
+            ? req.body.email.trim().toLowerCase()
+            : "";
 
-        if (!email || !password) {
+        if (!email || typeof password !== "string" || !password) {
             return res.status(400).json({
                 message: "Email and password are required"
+            });
+        }
+
+        if (!isValidEmail(email)) {
+            return res.status(400).json({
+                message: "Please provide a valid email address"
             });
         }
 

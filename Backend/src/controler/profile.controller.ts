@@ -1,5 +1,5 @@
 
-import { Request, Response } from "express";
+import type { Request, Response } from "express";
 import profileModel from "../models/profile.model.js";
 import uploadImage from "../utility/uploadImage.js";
 

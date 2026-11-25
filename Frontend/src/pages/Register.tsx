@@ -22,18 +22,18 @@ const Register: FC<RegisterProps> = ({ onAuthenticated }) => {
   const formHandler = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError('');
-    setLoading(true);
 
-    const formData = new FormData();
-    formData.append('name', name);
-    formData.append('email', email);
-    formData.append('password', password);
-    formData.append('number', number);
+    if (password.length < 8 || !/[A-Za-z]/.test(password)) {
+      setError('Use at least 8 characters and include at least one letter in your password.');
+      return;
+    }
+
+    setLoading(true);
 
     try {
       const res = await axios.post(
         'http://localhost:3000/auth/api/register',
-        formData
+        { name, email: email.trim(), password, number }
       );
       onAuthenticated?.(res.data.token);
     } catch (err) {
@@ -137,10 +137,12 @@ const Register: FC<RegisterProps> = ({ onAuthenticated }) => {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
+            pattern="(?=.*[A-Za-z]).{8,}"
+            title="Use at least 8 characters and include at least one letter."
             className={inputClass}
           />
           <span className="text-xs text-slate-400">
-            At least 8 characters.
+            At least 8 characters and at least one letter.
           </span>
         </div>
 
