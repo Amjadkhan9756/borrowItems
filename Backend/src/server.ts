@@ -3,7 +3,7 @@
 import express from 'express';
 import dotenv from 'dotenv';
 dotenv.config();
-import connectDB from './config/db.js';
+import connectDB from './Config/db.js';
 import authRouter from "./router/auth.router.js";
 import profileRoute from "./router/profile.router.js";
 import cors from "cors"

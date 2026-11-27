@@ -7,17 +7,19 @@ import {
 } from "../controler/profile.controller.js";
 
 import upload from "../middleware/multer.js";
+import { requireAuth } from "../middleware/auth.js";
 
 const router = express.Router();
 
-router.get("/profile", createProfile);
+router.get("/profile", requireAuth, createProfile);
 
 router.put(
     "/updateUserProfile",
+    requireAuth,
     upload.single("image"),
     updateUserProfile
 );
 
-router.get("/UserUpdateProfile", getUserUpdateProfile);
+router.get("/UserUpdateProfile", requireAuth, getUserUpdateProfile);
 
 export default router;

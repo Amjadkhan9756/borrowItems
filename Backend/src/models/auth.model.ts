@@ -6,7 +6,7 @@ interface Auth {
     email: string;
     password?: string;
     number?: number;
-
+    createdAt: Date;
 }
 const authSchema = new mongoose.Schema<Auth>({
     name: {

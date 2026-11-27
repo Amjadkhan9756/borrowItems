@@ -4,9 +4,6 @@
 
 
 
-import { ChevronDown, Dices, Music2, Tent, Wrench } from "lucide-react";
-
-
 
 export default function Home() {
   return (
