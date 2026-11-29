@@ -2,7 +2,7 @@
 import axios from 'axios';
 import { useState, type FC, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useGoogleLogin } from '@react-oauth/google';
+import { GoogleOAuthProvider, useGoogleLogin } from '@react-oauth/google';
 
 type LoginProps = {
   onAuthenticated?: (token: string) => void;
@@ -10,6 +10,36 @@ type LoginProps = {
 
 const inputClass =
   'h-12 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all duration-200 hover:border-teal-400 focus:border-teal-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-teal-500/10';
+
+type GoogleLoginButtonProps = {
+  disabled: boolean;
+  onAuthorizationCode: (code: string) => void;
+  onError: () => void;
+};
+
+const GoogleLoginButton: FC<GoogleLoginButtonProps> = ({
+  disabled,
+  onAuthorizationCode,
+  onError,
+}) => {
+  const googleLogin = useGoogleLogin({
+    flow: 'auth-code',
+    scope: 'openid email profile',
+    onSuccess: ({ code }) => onAuthorizationCode(code),
+    onError,
+  });
+
+  return (
+    <button
+      type="button"
+      onClick={() => googleLogin()}
+      disabled={disabled}
+      className="h-12 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600 disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      Continue with Google
+    </button>
+  );
+};
 
 const Login: FC<LoginProps> = ({ onAuthenticated }) => {
   const navigate = useNavigate();
@@ -24,36 +54,31 @@ const Login: FC<LoginProps> = ({ onAuthenticated }) => {
     navigate('/home');
   };
 
-  const googleLogin = useGoogleLogin({
-    flow: 'auth-code',
-    scope: 'openid email profile',
-    onSuccess: async ({ code }) => {
-      setError('');
-      setLoading(true);
+  const handleGoogleAuthorization = async (code: string) => {
+    setError('');
+    setLoading(true);
 
-      try {
-        const res = await axios.post(
-          'http://localhost:3000/auth/api/google',
-          { code }
-        );
+    try {
+      const res = await axios.post(
+        'http://localhost:3000/auth/api/google',
+        { code }
+      );
 
-        if (typeof res.data.token !== 'string') {
-          throw new Error('The server did not return an authentication token.');
-        }
-
-        finishLogin(res.data.token);
-      } catch (err) {
-        const message = axios.isAxiosError(err)
-          ? err.response?.data?.message
-          : undefined;
-
-        setError(message ?? 'Unable to sign in with Google.');
-      } finally {
-        setLoading(false);
+      if (typeof res.data.token !== 'string') {
+        throw new Error('The server did not return an authentication token.');
       }
-    },
-    onError: () => setError('Google sign-in failed. Please try again.'),
-  });
+
+      finishLogin(res.data.token);
+    } catch (err) {
+      const message = axios.isAxiosError(err)
+        ? err.response?.data?.message
+        : undefined;
+
+      setError(message ?? 'Unable to sign in with Google.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const formHandler = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -170,14 +195,19 @@ const Login: FC<LoginProps> = ({ onAuthenticated }) => {
           <div className="h-px flex-1 bg-slate-200" />
         </div>
 
-        <button
-          type="button"
-          onClick={() => googleLogin()}
-          disabled={loading}
-          className="h-12 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          Continue with Google
-        </button>
+        {import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim() ? (
+          <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID.trim()}>
+            <GoogleLoginButton
+              disabled={loading}
+              onAuthorizationCode={handleGoogleAuthorization}
+              onError={() => setError('Google sign-in failed. Please try again.')}
+            />
+          </GoogleOAuthProvider>
+        ) : (
+          <p role="status" className="text-center text-xs text-slate-400">
+            Google sign-in is unavailable. Configure VITE_GOOGLE_CLIENT_ID to enable it.
+          </p>
+        )}
 
         {/* Register link */}
         <div className="border-t border-slate-100 pt-5 text-center">
