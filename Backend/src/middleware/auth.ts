@@ -18,6 +18,7 @@ export const requireAuth = (
         : undefined;
 
     if (!token) {
+        
         return res.status(401).json({
             success: false,
             message: "Authentication required"
