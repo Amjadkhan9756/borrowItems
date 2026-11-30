@@ -68,7 +68,7 @@ const Register: FC<RegisterProps> = ({ onAuthenticated }) => {
           </h1>
 
           <p className="mt-2 text-sm text-slate-500">
-            Join BorrowCircle and start sharing with your community.
+            Join BorrowItems and start sharing with your community.
           </p>
         </div>
 
@@ -166,7 +166,7 @@ const Register: FC<RegisterProps> = ({ onAuthenticated }) => {
         </button>
 
         <p className="text-center text-xs text-slate-400">
-          By creating an account, you agree to use BorrowCircle responsibly.
+          By creating an account, you agree to use BorrowItems responsibly.
         </p>
       </form>
     </main>

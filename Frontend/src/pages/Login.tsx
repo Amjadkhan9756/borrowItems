@@ -130,7 +130,7 @@ const Login: FC<LoginProps> = ({ onAuthenticated }) => {
           </h1>
 
           <p className="mt-2 text-sm text-slate-500">
-            Login to your BorrowCircle account.
+            Login to your BorrowItems account.
           </p>
         </div>
 

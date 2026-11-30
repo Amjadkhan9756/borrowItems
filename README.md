@@ -1,7 +1,7 @@
 
-# 🔄 BorrowCircle
+# 🔄 BorrowItems
 
-BorrowCircle is a full-stack web application designed to make borrowing and lending easier. It provides a platform where users can connect, share items, and manage borrowing activities.
+BorrowItems is a full-stack web application designed to make borrowing and lending easier. It provides a platform where users can connect, share items, and manage borrowing activities.
 
 ## 🚀 Tech Stack
 
@@ -32,7 +32,7 @@ BorrowCircle is a full-stack web application designed to make borrowing and lend
 ## 📁 Project Structure
 
 ```text
-BorrowCircle/
+BorrowItems/
 │
 ├── frontend/
 │   ├── src/
@@ -60,7 +60,7 @@ git clone YOUR_GITHUB_REPOSITORY_URL
 ```
 
 ```bash
-cd BorrowCircle
+cd BorrowItems
 ```
 
 ### 2. Backend Setup

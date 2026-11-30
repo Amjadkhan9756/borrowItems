@@ -19,13 +19,13 @@ function Navbar() {
             <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">
                 <nav className="mx-auto flex min-h-[66px] max-w-[1440px] flex-wrap items-center gap-3 px-4 py-3 sm:px-6 lg:flex-nowrap lg:px-8">
                     {/* Logo */}
-                    <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="BorrowCircle home">
+                    <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="BorrowItems home">
                         <svg width="26" height="20" viewBox="0 0 36 28" aria-hidden="true">
                             <circle cx="13" cy="14" r="11" className="fill-[#007F73]" />
                             <circle cx="23" cy="14" r="11" className="fill-[#00A88F] mix-blend-multiply" />
                         </svg>
                         <span className="hidden text-[16px] font-bold tracking-tight text-[#172033] sm:block">
-                            BorrowCircle
+                            BorrowItems
                         </span>
                     </Link>
 

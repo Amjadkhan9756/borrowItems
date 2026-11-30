@@ -192,7 +192,7 @@ export default function Profile() {
           </div>
 
           <div className="border-b border-slate-200 pb-5 sm:pb-6">
-            <h2 className="text-xl font-bold text-slate-950">{profile?.name || 'BorrowCircle member'}</h2>
+            <h2 className="text-xl font-bold text-slate-950">{profile?.name || 'BorrowItems member'}</h2>
             {profile?.username && (
               <p className="mt-1 text-sm font-medium text-teal-700">@{profile.username}</p>
             )}
