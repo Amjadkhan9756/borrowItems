@@ -1,12 +1,12 @@
 import { Link, useSearchParams } from "react-router-dom";
 
 const categories = [
-  { name: "All", count: 8 },
-  { name: "Tools", count: 3 },
-  { name: "Outdoor", count: 2 },
-  { name: "Games", count: 1 },
-  { name: "Updates", count: 0 },
-  { name: "Music", count: 2 },
+  { name: "All",  },
+  { name: "Tools",  },
+  { name: "Outdoor",  },
+  { name: "Games",  },
+  { name: "Updates",  },
+  { name: "Music",  },
 ];
 
 export default function NewNavbar() {
@@ -21,7 +21,7 @@ export default function NewNavbar() {
   };
 
   return (
-    <nav className="border-b border-slate-200 bg-white px-4 sm:px-8">
+    <nav className="border-b border-[#e7e5dc] bg-[#f7f6f1] px-4 sm:px-8">
       <div className="mx-auto max-w-[1440px]">
         <div className="flex h-[44px] items-end gap-1 overflow-x-auto">
           {categories.map((category) => {
@@ -32,11 +32,11 @@ export default function NewNavbar() {
                 to={category.name === "All" ? "/" : `/?category=${encodeURIComponent(category.name)}`}
                 onClick={() => setParam("category", category.name)}
                 className={`relative shrink-0 px-3 pb-3 pt-2 text-[12px] font-medium transition-colors ${isActive
-                    ? "border-b-2 border-[#007F73] text-[#1d2433]"
-                    : "text-slate-500 hover:text-[#172033]"
+                    ? "border-b-2 border-[#527451] text-[#31513b]"
+                    : "text-[#7a8378] hover:text-[#31513b]"
                   }`}
               >
-                {category.name} <span className={isActive ? "text-slate-400" : "text-slate-400"}>{category.count}</span>
+                {category.name}
               </Link>
             );
           })}

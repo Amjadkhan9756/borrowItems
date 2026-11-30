@@ -13,6 +13,7 @@ import Register from './pages/Register.tsx';
 import Sidebar from './Navbars/Sidebar.tsx';
 import NewNavbar from './Navbars/NewNavbar.tsx';
 import Profile from './pages/Profile.tsx';
+import Saved from './pages/Saved.tsx';
 
 function Layout() {
   return (
@@ -44,6 +45,7 @@ function App() {
           <Route path="yourorder" element={<YourOrders />} />
           <Route path="signout" element={<SignOut />} />
           <Route path="profile" element={<Profile />} />
+          <Route path="saved" element={<Saved />} />
           <Route path="youritems" element={<div>Your Items Page</div>} />
         </Route>
 

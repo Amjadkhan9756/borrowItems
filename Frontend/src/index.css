@@ -12,3 +12,7 @@ body {
   background: #fdfefe;
   font-family: Arial, Helvetica, sans-serif;
 }
+
+#root:has(.home-landing) main {
+  background: #f7f6f1;
+}
