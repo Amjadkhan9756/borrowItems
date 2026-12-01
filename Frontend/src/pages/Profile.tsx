@@ -1,25 +1,4 @@
 
-// export default function (){
-//   return (
-//     <>
-//     <h1>
-//       hello 
-//     </h1>
-//     </>
-//   )
-// }
-
-
-
-
-
-
-
-
-
-
-
-
 import axios from 'axios';
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { NavLink } from 'react-router-dom';

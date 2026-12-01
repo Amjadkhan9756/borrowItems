@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Footer from './Footer.tsx';
 import Navbar from './Navbars/Navbar.tsx';
+import NewNavbar from './Navbars/NewNavbar.tsx';
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import Home from './pages/Home.tsx';
 import Chat from './pages/Chats.tsx';
@@ -13,11 +14,16 @@ import Register from './pages/Register.tsx';
 import Sidebar from './Navbars/Sidebar.tsx';
 import Profile from './pages/Profile.tsx';
 import YourItems from './pages/YourItems.tsx';
+import { All } from './component/All.tsx';
+import { Gagit } from './component/Gagit.tsx';
+import Game from './component/Games.tsx';
+import Tool from './component/Tools.tsx';
 
 function ProtectedLayout() {
   return (
     <>
       <Navbar />
+      <NewNavbar />
       <div className="flex flex-col lg:flex-row">
         <Sidebar />
 
@@ -71,6 +77,10 @@ function App() {
           <Route path="/signout" element={<SignOut onSignOut={handleSignOut} />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/youritems" element={<YourItems />} />
+          <Route path="/all" element={<All />} />
+          <Route path="/gagit" element={<Gagit />} />
+          <Route path="/game" element={<Game />} />
+          <Route path="/tool" element={<Tool />} />
 
         </Route>
 
