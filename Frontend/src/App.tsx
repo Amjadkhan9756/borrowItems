@@ -6,7 +6,7 @@ import NewNavbar from './Navbars/NewNavbar.tsx';
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import Home from './pages/Home.tsx';
 import Chat from './pages/Chats.tsx';
-import AddItem from './pages/Additems.tsx';
+import CreateItems from './pages/CreateItems.tsx';
 import YourOrders from './pages/YourOrder.tsx';
 import SignOut from './pages/SingOut.tsx';
 import Login from './pages/Login.tsx';
@@ -18,7 +18,7 @@ import { All } from './component/All.tsx';
 import { Gagit } from './component/Gagit.tsx';
 import Game from './component/Games.tsx';
 import Tool from './component/Tools.tsx';
-
+import Saved from './pages/Saved.tsx';
 function ProtectedLayout() {
   return (
     <>
@@ -72,7 +72,7 @@ function App() {
           <Route path="/home" element={<Home />} />
           <Route path="/items" element={<Home />} />
           <Route path="/chat" element={<Chat />} />
-          <Route path="/additem" element={<AddItem />} />
+          <Route path="/createitems" element={<CreateItems />} />
           <Route path="/yourorder" element={<YourOrders />} />
           <Route path="/signout" element={<SignOut onSignOut={handleSignOut} />} />
           <Route path="/profile" element={<Profile />} />
@@ -81,6 +81,7 @@ function App() {
           <Route path="/gagit" element={<Gagit />} />
           <Route path="/game" element={<Game />} />
           <Route path="/tool" element={<Tool />} />
+          <Route path='/saved' element={<Saved/>}/>
 
         </Route>
 

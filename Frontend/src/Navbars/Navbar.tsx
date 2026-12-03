@@ -83,7 +83,7 @@ function Navbar() {
                         </NavLink>
                     </li>
                     <li className="flex flex-1 justify-center">
-                        <NavLink to="/additem" className={mobileLinkStyle}>
+                        <NavLink to="/createitems" className={mobileLinkStyle}>
                             <Plus className="h-5 w-5" strokeWidth={1.8} />
                             <span>List item</span>
                         </NavLink>

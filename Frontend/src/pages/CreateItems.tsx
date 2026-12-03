@@ -1,6 +1,7 @@
 
 
-function Additems() {
+export function CreateItems() {
+  
   return (
     <div>
       <h1>Add Items</h1>
@@ -8,4 +9,3 @@ function Additems() {
   )
 }   
 
-export default Additems;
