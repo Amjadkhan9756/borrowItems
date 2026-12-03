@@ -9,7 +9,7 @@ const pages = [
 
 export default function NewNavbar() {
   return (
-    <nav className="border-b border-[#e7e5dc] bg-[#f7f6f1] px-4 sm:px-8">
+    <nav className="borrow-category-nav border-b border-[#e7e5dc] bg-[#f7f6f1] px-4 sm:px-8">
       <div className="mx-auto max-w-[1440px]">
         <ul className="flex h-[44px] items-end gap-1 overflow-x-auto">
           {pages.map((page) => (

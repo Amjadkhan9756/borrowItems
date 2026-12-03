@@ -47,7 +47,7 @@ const Register: FC<RegisterProps> = ({ onAuthenticated }) => {
   };
 
   return (
-    <main className="relative grid min-h-screen place-items-center overflow-hidden bg-gradient-to-br from-teal-50 via-white to-emerald-50 px-4 py-12">
+    <main className="auth-page auth-register relative grid min-h-screen place-items-center overflow-hidden bg-gradient-to-br from-teal-50 via-white to-emerald-50 px-4 py-12">
 
       {/* Background decoration */}
       <div className="pointer-events-none absolute -left-32 -top-32 h-80 w-80 rounded-full bg-teal-200/30 blur-3xl" />
@@ -55,15 +55,15 @@ const Register: FC<RegisterProps> = ({ onAuthenticated }) => {
 
       <form
         onSubmit={formHandler}
-        className="relative z-10 flex w-full max-w-md flex-col gap-5 rounded-3xl border border-white/80 bg-white/90 px-7 py-9 shadow-2xl shadow-teal-900/10 backdrop-blur-xl sm:px-10"
+        className="auth-card relative z-10 flex w-full max-w-md flex-col gap-5 rounded-3xl border border-white/80 bg-white/90 px-7 py-9 shadow-2xl shadow-teal-900/10 backdrop-blur-xl sm:px-10"
       >
         {/* Heading */}
         <div className="mb-2 text-center">
-          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-600 to-emerald-500 text-2xl font-bold text-white shadow-lg shadow-teal-600/20">
+          <div className="auth-brand-mark mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-600 to-emerald-500 text-2xl font-bold text-white shadow-lg shadow-teal-600/20">
             B
           </div>
 
-          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="auth-title text-3xl font-extrabold tracking-tight text-slate-900">
             Create your account
           </h1>
 
@@ -74,7 +74,7 @@ const Register: FC<RegisterProps> = ({ onAuthenticated }) => {
 
         {/* Full name */}
         <div className="flex flex-col gap-2">
-          <label htmlFor="name" className={labelClass}>
+          <label htmlFor="name" className={`auth-label ${labelClass}`}>
             Full name
           </label>
           <input
@@ -91,7 +91,7 @@ const Register: FC<RegisterProps> = ({ onAuthenticated }) => {
 
         {/* Email */}
         <div className="flex flex-col gap-2">
-          <label htmlFor="email" className={labelClass}>
+          <label htmlFor="email" className={`auth-label ${labelClass}`}>
             Email address
           </label>
           <input
@@ -108,7 +108,7 @@ const Register: FC<RegisterProps> = ({ onAuthenticated }) => {
 
         {/* Phone */}
         <div className="flex flex-col gap-2">
-          <label htmlFor="number" className={labelClass}>
+          <label htmlFor="number" className={`auth-label ${labelClass}`}>
             Phone number
           </label>
           <input
@@ -125,7 +125,7 @@ const Register: FC<RegisterProps> = ({ onAuthenticated }) => {
 
         {/* Password */}
         <div className="flex flex-col gap-2">
-          <label htmlFor="password" className={labelClass}>
+          <label htmlFor="password" className={`auth-label ${labelClass}`}>
             Password
           </label>
           <input
@@ -150,7 +150,7 @@ const Register: FC<RegisterProps> = ({ onAuthenticated }) => {
         {error && (
           <p
             role="alert"
-            className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            className="auth-alert rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
           >
             {error}
           </p>
@@ -160,7 +160,7 @@ const Register: FC<RegisterProps> = ({ onAuthenticated }) => {
         <button
           type="submit"
           disabled={loading}
-          className="mt-2 h-12 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-600 text-sm font-bold text-white shadow-lg shadow-teal-700/20 transition-all duration-200 hover:-translate-y-0.5 hover:from-teal-800 hover:to-emerald-700 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+          className="auth-primary-button mt-2 h-12 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-600 text-sm font-bold text-white shadow-lg shadow-teal-700/20 transition-all duration-200 hover:-translate-y-0.5 hover:from-teal-800 hover:to-emerald-700 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
         >
           {loading ? 'Creating account...' : 'Create account'}
         </button>

@@ -12,7 +12,7 @@ function Sidebar() {
         }`;
 
     return (
-        <aside className="w-full shrink-0 border-b border-slate-200 bg-white lg:min-h-[calc(100vh-110px)] lg:w-[200px] lg:border-b-0 lg:border-r">
+        <aside className="borrow-sidebar w-full shrink-0 border-b border-slate-200 bg-white lg:min-h-[calc(100vh-110px)] lg:w-[200px] lg:border-b-0 lg:border-r">
             <div className="px-4 py-3 lg:hidden">
                 <button
                     type="button"

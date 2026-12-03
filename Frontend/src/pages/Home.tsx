@@ -57,13 +57,13 @@ const featuredItems = [
 
 function Home() {
   return (
-    <div className="home-landing -mx-4 -my-5 min-h-screen bg-[#f7f6f1] px-4 pb-16 pt-8 text-[#24352d] sm:px-8 lg:-mx-8 lg:-my-8 lg:px-12 lg:pt-12">
+    <div className="home-page home-landing -mx-4 -my-5 min-h-screen bg-[#f7f6f1] px-4 pb-16 pt-8 text-[#24352d] sm:px-8 lg:-mx-8 lg:-my-8 lg:px-12 lg:pt-12">
       <div className="mx-auto max-w-[1240px]">
         <section
           aria-labelledby="home-title"
-          className="grid items-center gap-10 pb-16 pt-4 md:grid-cols-[1.05fr_0.95fr] md:gap-8 lg:pb-24"
+          className="home-hero grid items-center gap-10 pb-16 pt-4 md:grid-cols-[1.05fr_0.95fr] md:gap-8 lg:pb-24"
         >
-          <div className="max-w-[620px]">
+          <div className="home-hero-copy max-w-[620px]">
             <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-[#627d62]">
               Neighbourhood lending
             </p>
@@ -104,7 +104,7 @@ function Home() {
             </div>
           </div>
 
-          <div className="relative mx-auto grid min-h-[330px] w-full max-w-[520px] grid-cols-2 items-center gap-4 sm:min-h-[390px] sm:gap-5">
+          <div className="home-hero-art relative mx-auto grid min-h-[330px] w-full max-w-[520px] grid-cols-2 items-center gap-4 sm:min-h-[390px] sm:gap-5">
             <article className="relative z-10 mt-10 rotate-[-3deg] rounded-[1.6rem] bg-[#e8d9c6] p-5 shadow-[0_20px_50px_-25px_rgba(47,64,45,0.28)] sm:mt-14 sm:p-7">
               <span className="inline-flex rounded-full bg-white/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6a604d]">
                 Ready when you are
@@ -129,7 +129,7 @@ function Home() {
           </div>
         </section>
 
-        <section id="available-items" aria-labelledby="available-title" className="scroll-mt-8 border-t border-[#e4e4dc] py-14 lg:py-20">
+        <section id="available-items" aria-labelledby="available-title" className="home-listings scroll-mt-8 border-t border-[#e4e4dc] py-14 lg:py-20">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#71816f]">
@@ -144,14 +144,14 @@ function Home() {
             </span>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="home-items-grid grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {featuredItems.map((item) => {
               const ItemIcon = item.icon;
 
               return (
                 <article
                   key={item.name}
-                  className="overflow-hidden rounded-2xl border border-[#e7e5dc] bg-white transition-transform duration-200 hover:-translate-y-1"
+                  className="home-item-card overflow-hidden rounded-2xl border border-[#e7e5dc] bg-white transition-transform duration-200 hover:-translate-y-1"
                 >
                   <div className={`relative flex h-48 items-center justify-center bg-gradient-to-br ${item.colors}`}>
                     <ItemIcon className="h-20 w-20 text-[#52644f] opacity-80" strokeWidth={1.2} aria-hidden="true" />

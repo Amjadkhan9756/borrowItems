@@ -106,14 +106,14 @@ export default function Profile() {
 
   if (loading) {
     return (
-      <section className="mx-auto w-full max-w-5xl">
+      <section className="profile-page mx-auto w-full max-w-5xl">
         <div className="h-48 animate-pulse rounded-2xl border border-slate-200 bg-white" />
       </section>
     );
   }
 
   return (
-    <section className="mx-auto w-full max-w-5xl">
+    <section className="profile-page mx-auto w-full max-w-5xl">
       <div className="mb-5 sm:mb-7">
         <p className="mb-1.5 text-sm font-semibold text-teal-700">Account</p>
         <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">My profile</h1>
@@ -130,13 +130,13 @@ export default function Profile() {
         </div>
       )}
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_12px_35px_rgba(15,23,42,0.06)]">
-        <div className="relative h-32 overflow-hidden border-b border-teal-900/10 bg-gradient-to-r from-teal-800 via-teal-700 to-emerald-600 sm:h-40">
+      <div className="profile-card overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_12px_35px_rgba(15,23,42,0.06)]">
+        <div className="profile-cover relative h-32 overflow-hidden border-b border-teal-900/10 bg-gradient-to-r from-teal-800 via-teal-700 to-emerald-600 sm:h-40">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border-[36px] border-white/10" />
           <div className="absolute bottom-[-55px] right-32 h-40 w-40 rounded-full border-[26px] border-white/10" />
         </div>
 
-        <div className="px-5 pb-5 sm:px-8 sm:pb-8">
+        <div className="profile-card-content px-5 pb-5 sm:px-8 sm:pb-8">
           <div className="-mt-12 mb-5 flex flex-col gap-4 sm:-mt-14 sm:mb-7 sm:flex-row sm:items-end sm:justify-between">
             {profile?.profilePicture ? (
               <img
@@ -177,7 +177,7 @@ export default function Profile() {
             )}
           </div>
 
-          <dl className="grid gap-3 py-5 sm:grid-cols-2 sm:gap-4 sm:py-6">
+          <dl className="profile-details grid gap-3 py-5 sm:grid-cols-2 sm:gap-4 sm:py-6">
             <div className="rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3.5">
               <dt className="text-sm font-medium text-slate-500">Name</dt>
               <dd className="mt-1.5 text-sm font-semibold text-slate-900">{profile?.name || '—'}</dd>
@@ -196,7 +196,7 @@ export default function Profile() {
             </div>
           </dl>
 
-          <div className="grid gap-3 border-t border-slate-200 pt-5 sm:grid-cols-2 sm:pt-6">
+          <div className="profile-shortcuts grid gap-3 border-t border-slate-200 pt-5 sm:grid-cols-2 sm:pt-6">
             <NavLink to="/additem" className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-4 transition hover:-translate-y-0.5 hover:border-teal-300 hover:bg-teal-50/60 hover:shadow-md">
               <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-teal-700">+</span>
               <span>
@@ -223,8 +223,8 @@ export default function Profile() {
       </div>
 
       {editing && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/40 px-4 backdrop-blur-sm">
-          <form onSubmit={handleSubmit} className="w-full max-w-md rounded-2xl border border-white/70 bg-white p-5 shadow-2xl sm:p-7">
+        <div className="profile-modal fixed inset-0 z-50 grid place-items-center bg-slate-950/40 px-4 backdrop-blur-sm">
+          <form onSubmit={handleSubmit} className="profile-modal-card w-full max-w-md rounded-2xl border border-white/70 bg-white p-5 shadow-2xl sm:p-7">
             <div className="mb-5 flex items-center justify-between">
               <h2 className="text-xl font-bold text-slate-950">Edit profile</h2>
               <button type="button" onClick={() => setEditing(false)} className="rounded-lg px-2 py-1 text-slate-500 hover:bg-slate-100">×</button>

@@ -16,8 +16,8 @@ function Navbar() {
 
     return (
         <>
-            <header className="sticky top-0 z-50 border-b border-[#e7e5dc] bg-[#f7f6f1]">
-                <nav className="mx-auto flex min-h-[72px] max-w-[1440px] flex-wrap items-center gap-3 px-4 py-3 sm:px-6 lg:flex-nowrap lg:px-8">
+            <header className="borrow-header sticky top-0 z-50 border-b border-[#e7e5dc] bg-[#f7f6f1]">
+                <nav className="borrow-header-inner mx-auto flex min-h-[72px] max-w-[1440px] flex-wrap items-center gap-3 px-4 py-3 sm:px-6 lg:flex-nowrap lg:px-8">
                     {/* Logo */}
                     <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="BorrowItems home">
                         <svg width="26" height="20" viewBox="0 0 36 28" aria-hidden="true">
@@ -30,7 +30,7 @@ function Navbar() {
                     </Link>
 
                     {/* Search also have change for resposible web  */}
-                    <div className="relative order-3 w-full lg:order-none lg:w-[360px]">                    <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#899389]" />
+                    <div className="borrow-header-search relative order-3 w-full lg:order-none lg:w-[360px]">                    <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#899389]" />
                         <input
                             type="search"
                             id="filter"
@@ -40,7 +40,7 @@ function Navbar() {
                     </div>
 
                     {/* Navigation Links also have change for responsible */}
-                    <ul className="ml-auto hidden items-center gap-5 lg:flex">
+                    <ul className="borrow-header-links ml-auto hidden items-center gap-5 lg:flex">
                         <li>
                             <NavLink to="/" end className={linkStyle}>Home</NavLink>
                         </li>
@@ -73,7 +73,7 @@ function Navbar() {
             </header>
             <nav
                 aria-label="Mobile navigation"
-                className="fixed inset-x-0 bottom-0 z-50 border-t border-[#e7e5dc] bg-[#f7f6f1] pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_12px_rgba(15,23,42,0.06)] lg:hidden"
+                className="borrow-mobile-nav fixed inset-x-0 bottom-0 z-50 border-t border-[#e7e5dc] bg-[#f7f6f1] pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_12px_rgba(15,23,42,0.06)] lg:hidden"
             >
                 <ul className="mx-auto flex h-16 max-w-lg items-center px-2">
                     <li className="flex flex-1 justify-center">
