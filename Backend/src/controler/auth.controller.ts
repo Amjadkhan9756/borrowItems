@@ -181,6 +181,24 @@ interface GoogleProfile {
     verified_email?: boolean;
 }
 
+const getGoogleOAuthErrorCode = (error: unknown): string | undefined => {
+    if (typeof error !== "object" || error === null || !("response" in error)) {
+        return undefined;
+    }
+
+    const response = error.response;
+    if (typeof response !== "object" || response === null || !("data" in response)) {
+        return undefined;
+    }
+
+    const data = response.data;
+    if (typeof data !== "object" || data === null || !("error" in data)) {
+        return undefined;
+    }
+
+    return typeof data.error === "string" ? data.error : undefined;
+};
+
 export const loginWithGoogle = async (
     req: Request<{}, {}, { code?: string }>,
     res: Response
@@ -253,7 +271,18 @@ export const loginWithGoogle = async (
             }
         });
     } catch (error) {
-        console.error("Google OAuth login failed:", error);
+        const errorCode = getGoogleOAuthErrorCode(error);
+        console.error(
+            "Google OAuth login failed:",
+            error instanceof Error ? `${error.name}: ${error.message}` : "Unknown error"
+        );
+
+        if (errorCode === "invalid_client") {
+            return res.status(500).json({
+                message: "The Google OAuth client secret is invalid. Update GOOGLE_CLIENT_SECRET in Backend/.env with the secret for this client ID, then restart the backend."
+            });
+        }
+
         return res.status(500).json({
             message: "Unable to complete Google login"
         });

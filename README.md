@@ -78,6 +78,8 @@ Create a `.env` file inside the backend folder.
 PORT=3000
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
+GOOGLE_CLIENT_ID=your_google_oauth_web_client_id
+GOOGLE_CLIENT_SECRET=your_google_oauth_web_client_secret
 ```
 
 ### 4. Run Backend
@@ -87,6 +89,8 @@ npm run dev
 ```
 
 ### 5. Frontend Setup
+
+Create `Frontend/.env` from `Frontend/.env.example` and set `VITE_GOOGLE_CLIENT_ID` to the same OAuth web client ID as the backend's `GOOGLE_CLIENT_ID`. Set `GOOGLE_CLIENT_SECRET` to the active secret for that exact client in Google Cloud Console. Authorize `http://localhost:5173` as a JavaScript origin, then restart both servers after changing the environment files.
 
 Open another terminal:
 

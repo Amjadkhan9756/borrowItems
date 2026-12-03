@@ -61,7 +61,12 @@ const Login: FC<LoginProps> = ({ onAuthenticated }) => {
     try {
       const res = await axios.post(
         'http://localhost:3000/auth/api/google',
-        { code }
+        { code },
+        {
+          headers: {
+            "X-Requested-With": "XmlHttpRequest"
+          }
+        }
       );
 
       if (typeof res.data.token !== 'string') {
