@@ -6,6 +6,7 @@ dotenv.config();
 import connectDB from './Config/db.js';
 import authRouter from "./router/auth.router.js";
 import profileRoute from "./router/profile.router.js";
+import itemsRouter from "./router/items.router.js";
 import cors from "cors"
 
 const app = express();
@@ -21,6 +22,7 @@ app.use(express.json());
 
 app.use("/auth/api", authRouter);
 app.use("/api",profileRoute);
+app.use("/api/createItems", itemsRouter);
 
 
 

@@ -70,7 +70,7 @@ export const getItems = async (req: Request, res: Response) => {
     try{
         const allItems = await itemsModel.find({});
         
-        return res.send(200).json({
+        return res.status(200).json({
             allItems,
             success:true,
             message:"items find succesfully "
@@ -78,5 +78,14 @@ export const getItems = async (req: Request, res: Response) => {
 
     }catch(error){
         console.log(error);
+        return res.status(500).json({
+            success: false,
+            message: "Could not find items"
+        });
     }
 }
+
+export default {
+    createItems,
+    getItems,
+};

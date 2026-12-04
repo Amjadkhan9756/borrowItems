@@ -73,6 +73,7 @@ function App() {
           <Route path="/items" element={<Home />} />
           <Route path="/chat" element={<Chat />} />
           <Route path="/createitems" element={<CreateItems />} />
+          <Route path="/additem" element={<CreateItems />} />
           <Route path="/yourorder" element={<YourOrders />} />
           <Route path="/signout" element={<SignOut onSignOut={handleSignOut} />} />
           <Route path="/profile" element={<Profile />} />

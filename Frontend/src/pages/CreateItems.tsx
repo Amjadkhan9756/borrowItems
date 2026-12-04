@@ -1,11 +1,27 @@
+import axios from "axios";
+import { useState } from "react";
 
 
-export function CreateItems() {
+function CreateItems() {
   
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    
+
+
+  }
+
+
+  
+
   return (
     <div>
-      <h1>Add Items</h1>
+      
+
     </div>
   )
-}   
+}
+
+export default CreateItems;
 

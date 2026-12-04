@@ -21,7 +21,15 @@ const itemsSchema = new mongoose.Schema<item>({
     },
     name: {
         type: String,
-
+        required: true
+    },
+    paymentOption: {
+        type: String,
+        required: true
+    },
+    price: {
+        type: String,
+        required: true
     },
     image: {
         type: String,
