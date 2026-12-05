@@ -1,5 +1,4 @@
 
-import { useState } from 'react';
 import Footer from './Footer.tsx';
 import Navbar from './Navbars/Navbar.tsx';
 import NewNavbar from './Navbars/NewNavbar.tsx';
@@ -19,7 +18,7 @@ import { Gagit } from './component/Gagit.tsx';
 import Game from './component/Games.tsx';
 import Tool from './component/Tools.tsx';
 import Saved from './pages/Saved.tsx';
-function ProtectedLayout() {
+function MainLayout() {
   return (
     <>
       <Navbar />
@@ -37,38 +36,19 @@ function ProtectedLayout() {
 }
 
 function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(
-    () => Boolean(localStorage.getItem('token')),
-  );
-
-  function handleAuthenticated(token:string) {
+  function handleAuthenticated(token: string) {
     localStorage.setItem('token', token);
-    setIsAuthenticated(true);
   }
 
   function handleSignOut() {
     localStorage.removeItem('token');
-    setIsAuthenticated(false);
   }
 
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Navigate to={isAuthenticated ? '/home' : '/login'} replace />}/>
-        <Route path="/login" element={isAuthenticated ? (<Navigate to="/home" replace />) : (<Login onAuthenticated={handleAuthenticated} />)}/>
-        <Route
-          path="/register"
-          element={
-            isAuthenticated ? (
-              <Navigate to="/home" replace />
-            ) : (
-              <Register onAuthenticated={handleAuthenticated} />
-            )
-          }
-        />
-
-        <Route element={isAuthenticated ? <ProtectedLayout /> : <Navigate to="/login" replace />}>
-
+        <Route element={<MainLayout />}>
+          <Route path="/" element={<Home />} />
           <Route path="/home" element={<Home />} />
           <Route path="/items" element={<Home />} />
           <Route path="/chat" element={<Chat />} />
@@ -82,9 +62,14 @@ function App() {
           <Route path="/gagit" element={<Gagit />} />
           <Route path="/game" element={<Game />} />
           <Route path="/tool" element={<Tool />} />
-          <Route path='/saved' element={<Saved/>}/>
-
+          <Route path="/saved" element={<Saved />} />
         </Route>
+
+        <Route path="/login" element={<Login onAuthenticated={handleAuthenticated} />} />
+        <Route
+          path="/register"
+          element={<Register onAuthenticated={handleAuthenticated} />}
+        />
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
