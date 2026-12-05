@@ -17,6 +17,18 @@ import { All } from './component/All.tsx';
 import { Gagit } from './component/Gagit.tsx';
 import Game from './component/Games.tsx';
 import Tool from './component/Tools.tsx';
+import Mobile from './component/Mobile.tsx';
+import Laptop from './component/Laptop.tsx';
+import Camera from './component/Camera.tsx';
+import Headphone from './component/Headphone.tsx';
+import Watch from './component/Watch.tsx';
+import Book from './component/Book.tsx';
+import Charger from './component/Charger.tsx';
+import Cycle from './component/Cycle.tsx';
+import PC from './component/PC.tsx';
+import Printer from './component/Printer.tsx';
+import TV from './component/TV.tsx';
+import Other from './component/Other.tsx';
 import Saved from './pages/Saved.tsx';
 function MainLayout() {
   return (
@@ -62,6 +74,18 @@ function App() {
           <Route path="/gagit" element={<Gagit />} />
           <Route path="/game" element={<Game />} />
           <Route path="/tool" element={<Tool />} />
+          <Route path="/mobile" element={<Mobile />} />
+          <Route path="/laptop" element={<Laptop />} />
+          <Route path="/camera" element={<Camera />} />
+          <Route path="/headphone" element={<Headphone />} />
+          <Route path="/watch" element={<Watch />} />
+          <Route path="/book" element={<Book />} />
+          <Route path="/charger" element={<Charger />} />
+          <Route path="/cycle" element={<Cycle />} />
+          <Route path="/pc" element={<PC />} />
+          <Route path="/printer" element={<Printer />} />
+          <Route path="/tv" element={<TV />} />
+          <Route path="/other" element={<Other />} />
           <Route path="/saved" element={<Saved />} />
         </Route>
 
