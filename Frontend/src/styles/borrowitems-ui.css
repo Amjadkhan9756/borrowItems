@@ -2552,3 +2552,160 @@ body,
     font-size: clamp(2.35rem, 10.5vw, 3.2rem);
   }
 }
+
+.auth-page {
+  min-height: 100vh;
+  padding: 28px 16px;
+}
+
+.auth-card {
+  width: min(100%, 430px);
+  max-width: 430px;
+  gap: 12px;
+  overflow: hidden;
+  padding: 0 28px 24px;
+}
+
+.auth-register .auth-card {
+  gap: 10px;
+}
+
+.auth-hero {
+  position: relative;
+  height: 176px;
+  margin: 0 -28px 2px;
+  overflow: hidden;
+  border-bottom: 1px solid rgb(255 255 255 / 8%);
+  background:
+    radial-gradient(ellipse at 50% 100%, rgb(156 228 194 / 13%), transparent 58%),
+    linear-gradient(135deg, #1d3034, #14151a 72%);
+}
+
+.auth-brand-line {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.auth-brand-mark {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.auth-brand-name {
+  color: #f1eff5;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.auth-illustration {
+  position: absolute;
+  right: 8px;
+  bottom: 0;
+  left: 8px;
+  width: calc(100% - 16px);
+  height: 142px;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.auth-intro {
+  margin: 0 0 2px;
+  text-align: center;
+}
+
+.auth-intro .auth-title {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.auth-intro > p {
+  margin-top: 6px;
+  color: #a9a6b3;
+  font-size: 12px;
+}
+
+.auth-card > .flex.flex-col.gap-2 {
+  gap: 6px;
+}
+
+.auth-card .auth-label {
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.auth-input-wrap {
+  position: relative;
+}
+
+.auth-input-wrap input {
+  height: 44px;
+  padding-left: 40px;
+  background: #101116;
+}
+
+.auth-input-icon {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 14px;
+  color: #9ce4c2;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.auth-input-wrap:focus-within .auth-input-icon {
+  color: #ff765e;
+}
+
+.auth-primary-button {
+  height: 46px;
+  margin-top: 0;
+}
+
+.auth-google-button {
+  width: 100%;
+}
+
+.auth-register .auth-card > p {
+  margin-top: 2px;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .auth-page {
+    padding: 16px 12px;
+  }
+
+  .auth-card {
+    padding-right: 20px;
+    padding-bottom: 20px;
+    padding-left: 20px;
+  }
+
+  .auth-hero {
+    height: 160px;
+    margin-right: -20px;
+    margin-left: -20px;
+  }
+
+  .auth-illustration {
+    height: 128px;
+  }
+}
+
+@media (max-height: 720px) {
+  .auth-page {
+    place-items: start center;
+  }
+}

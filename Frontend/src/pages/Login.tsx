@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useState, type FC, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { GoogleOAuthProvider, useGoogleLogin } from '@react-oauth/google';
+import { LockKeyhole, Mail } from 'lucide-react';
 
 type LoginProps = {
   onAuthenticated?: (token: string) => void;
@@ -123,13 +124,17 @@ const Login: FC<LoginProps> = ({ onAuthenticated }) => {
         onSubmit={formHandler}
         className="auth-card relative z-10 flex w-full max-w-md flex-col gap-5 rounded-3xl border border-white/80 bg-white/90 px-7 py-10 shadow-2xl shadow-teal-900/10 backdrop-blur-xl sm:px-10"
       >
-
-        {/* Logo and heading */}
-        <div className="mb-3 text-center">
-          <div className="auth-brand-mark mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-600 to-emerald-500 text-2xl font-bold text-white shadow-lg shadow-teal-600/20">
+        <div className="auth-hero">
+          <div className="auth-brand-line">
+            <div className="auth-brand-mark">
             B
+            </div>
+            <span className="auth-brand-name">BorrowItems</span>
           </div>
+          <img className="auth-illustration" src="/badminton-auth.svg" alt="" aria-hidden="true" />
+        </div>
 
+        <div className="auth-intro">
           <h1 className="auth-title text-3xl font-extrabold tracking-tight text-slate-900">
             Welcome Back!
           </h1>
@@ -145,16 +150,19 @@ const Login: FC<LoginProps> = ({ onAuthenticated }) => {
             Email address
           </label>
 
-          <input
-            id="email"
-            type="email"
-            placeholder="you@example.com"
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            className={inputClass}
-          />
+          <div className="auth-input-wrap">
+            <Mail className="auth-input-icon" size={16} aria-hidden="true" />
+            <input
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              className={inputClass}
+            />
+          </div>
         </div>
 
         {/* Password */}
@@ -163,16 +171,19 @@ const Login: FC<LoginProps> = ({ onAuthenticated }) => {
             Password
           </label>
 
-          <input
-            id="password"
-            type="password"
-            placeholder="Enter your password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            className={inputClass}
-          />
+          <div className="auth-input-wrap">
+            <LockKeyhole className="auth-input-icon" size={16} aria-hidden="true" />
+            <input
+              id="password"
+              type="password"
+              placeholder="Enter your password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              className={inputClass}
+            />
+          </div>
         </div>
 
         {/* Error */}
@@ -214,7 +225,6 @@ const Login: FC<LoginProps> = ({ onAuthenticated }) => {
           </p>
         )}
 
-        {/* Register link */}
         <div className="border-t border-slate-100 pt-5 text-center">
           <p className="text-sm text-slate-500">
             Don't have an account?{' '}
