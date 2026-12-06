@@ -12,7 +12,6 @@ const pages = [
   { name: "Watch", to: "/watch" },
   { name: "Book", to: "/book" },
   { name: "charger", to: "/charger" },
-  { name: "Cycle", to: "/cycle" },
   { name: "PC", to: "/pc" },
   { name: "Printer", to: "/printer" },
   { name: "TV", to: "/tv" },

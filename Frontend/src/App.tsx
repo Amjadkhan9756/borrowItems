@@ -24,7 +24,6 @@ import Headphone from './component/Headphone.tsx';
 import Watch from './component/Watch.tsx';
 import Book from './component/Book.tsx';
 import Charger from './component/Charger.tsx';
-import Cycle from './component/Cycle.tsx';
 import PC from './component/PC.tsx';
 import Printer from './component/Printer.tsx';
 import TV from './component/TV.tsx';
@@ -81,7 +80,6 @@ function App() {
           <Route path="/watch" element={<Watch />} />
           <Route path="/book" element={<Book />} />
           <Route path="/charger" element={<Charger />} />
-          <Route path="/cycle" element={<Cycle />} />
           <Route path="/pc" element={<PC />} />
           <Route path="/printer" element={<Printer />} />
           <Route path="/tv" element={<TV />} />

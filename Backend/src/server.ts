@@ -1,4 +1,6 @@
-//auth-->Oauth-->profile-->items-->YourItems--->Massage--->Location-->pament-->Order
+//{auth-->Oauth-->profile-->items-->YourItems}-->Style by AI Tool,Because these feature i have build in my past project also 
+
+// Massage--->Location-->pament-->Order
 
 import express from 'express';
 import dotenv from 'dotenv';
@@ -22,7 +24,7 @@ app.use(express.json());
 
 app.use("/auth/api", authRouter);
 app.use("/api",profileRoute);
-app.use("/api/createItems", itemsRouter);
+app.use("/api", itemsRouter);
 
 
 

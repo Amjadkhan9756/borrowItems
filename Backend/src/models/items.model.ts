@@ -3,9 +3,11 @@ import mongoose from "mongoose";
 interface item {
     userId: mongoose.Types.ObjectId,
     name: String,
+    Description: String,
     image: String,
     condition: String,
     price: String,
+    unit: String,
     paymentOption: String,
     availability: String,
     location: String,
@@ -23,11 +25,19 @@ const itemsSchema = new mongoose.Schema<item>({
         type: String,
         required: true
     },
+    Description: {
+        type: String,
+        required: true
+    },
     paymentOption: {
         type: String,
         required: true
     },
     price: {
+        type: String,
+        required: true
+    },
+    unit: {
         type: String,
         required: true
     },

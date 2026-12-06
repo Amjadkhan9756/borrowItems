@@ -1,45 +1,49 @@
 
 import type { Request, Response } from "express";
-import jwt from "jsonwebtoken";
 
 import itemsModel from "../models/items.model.js";
+import type { AuthRequest } from "../middleware/auth.js";
+import uploadImage from "../utility/uploadImage.js";
 
-export const createItems = async (req: Request, res: Response) => {
+export const createItems = async (req: AuthRequest, res: Response) => {
     try {
 
         const {
             name,
+            Description,
             condition,
             availability,
             location,
             price,
+            unit,
             paymentOption
         } = req.body;
 
-        const token = req.headers.authorization?.split(" ")[1];
-
-        if (!token) {
+        if (!req.user?.id) {
             return res.status(401).json({
-                message: "Unauthorized: Token not provided"
+                message: "Authentication required"
             });
         }
 
-        const decoded = jwt.verify(token, process.env.JWT_SECRET!) as {
-            id: string;
-            email: string;
-        };
+        if (!req.file) {
+            return res.status(400).json({
+                message: "An item image is required"
+            });
+        }
 
-        const userId = decoded.id;
+        const uploadedImage = await uploadImage(req.file.buffer);
 
         const createItems = new itemsModel({
             name,
+            Description,
             condition,
             availability,
             location,
             price,
+            unit,
             paymentOption,
-            image: req.file?.path,
-            createdBy: userId
+            image: uploadedImage.secure_url,
+            userId: req.user.id
         });
 
         await createItems.save();
@@ -50,13 +54,7 @@ export const createItems = async (req: Request, res: Response) => {
         });
 
     } catch (error) {
-        console.log(error);
-
-        if (error instanceof jwt.JsonWebTokenError) {
-            return res.status(401).json({
-                message: "Invalid or expired token"
-            });
-        }
+        console.error("Failed to create item:", error);
 
         return res.status(500).json({
             message: "Internal server error"
