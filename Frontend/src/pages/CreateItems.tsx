@@ -1,24 +1,50 @@
+
 import axios from "axios";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ChangeEvent } from "react";
 
 const API_URL = "http://localhost:3000";
 
+// API response type
+interface CreateItemResponse {
+  message: string;
+  item?: {
+    _id: string;
+    name: string;
+  };
+}
+
+// API error response type
+interface ApiErrorResponse {
+  message?: string;
+}
+
 function CreateItems() {
   const [image, setImage] = useState<File | null>(null);
-  const [itemsName, setItemsName] = useState("");
-  const [itemsDescription, setItemsDescription] = useState("");
-  const [price, setPrice] = useState("");
-  const [priceUnit, setPriceUnit] = useState("day");
-  const [availability, setAvailability] = useState("available");
-  const [condition, setCondition] = useState("good");
-  const [location, setLocation] = useState("");
-  const [paymentOption, setPaymentOption] = useState("offline");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
+  const [itemsName, setItemsName] = useState<string>("");
+  const [itemsDescription, setItemsDescription] = useState<string>("");
+  const [price, setPrice] = useState<string>("");
+  const [priceUnit, setPriceUnit] = useState<string>("day");
+  const [availability, setAvailability] = useState<string>("available");
+  const [condition, setCondition] = useState<string>("good");
+  const [location, setLocation] = useState<string>("");
+  const [paymentOption, setPaymentOption] = useState<string>("offline");
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string>("");
+  const [success, setSuccess] = useState<string>("");
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  // Image change handler
+  const handleImageChange = (
+    event: ChangeEvent<HTMLInputElement>
+  ): void => {
+    setImage(event.target.files?.[0] ?? null);
+  };
+
+  // Form submit handler
+  const handleSubmit = async (
+    event: FormEvent<HTMLFormElement>
+  ): Promise<void> => {
     event.preventDefault();
+
     setError("");
     setSuccess("");
 
@@ -28,6 +54,7 @@ function CreateItems() {
     }
 
     const formData = new FormData();
+
     formData.append("image", image);
     formData.append("name", itemsName);
     formData.append("Description", itemsDescription);
@@ -40,18 +67,33 @@ function CreateItems() {
 
     try {
       setLoading(true);
-      await axios.post(`${API_URL}/api/createItems`, formData, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token") ?? ""}`,
-        },
-      });
-      setSuccess("Your item is live. Thanks for sharing with the community!");
-    } catch (requestError) {
-      setError(
-        axios.isAxiosError(requestError)
-          ? requestError.response?.data?.message ?? "We couldn't publish your item. Please try again."
-          : "We couldn't publish your item. Please try again.",
+
+      const response = await axios.post<CreateItemResponse>(
+        `${API_URL}/api/createItems`,
+        formData,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token") ?? ""}`,
+          },
+        }
       );
+
+      setSuccess(
+        response.data.message ||
+        "Your item is live. Thanks for sharing with the community!"
+      );
+
+    } catch (requestError: unknown) {
+
+      if (axios.isAxiosError<ApiErrorResponse>(requestError)) {
+        setError(
+          requestError.response?.data?.message ??
+          "We couldn't publish your item. Please try again."
+        );
+      } else {
+        setError("We couldn't publish your item. Please try again.");
+      }
+
     } finally {
       setLoading(false);
     }
@@ -62,16 +104,25 @@ function CreateItems() {
       <header className="create-items-intro">
         <p className="create-items-eyebrow">GIVE IT A SECOND LIFE</p>
         <h1>List an item</h1>
-        <p>Share something useful with your community. Add the details and you’re ready to go.</p>
+        <p>
+          Share something useful with your community.
+          Add the details and you’re ready to go.
+        </p>
       </header>
 
-      <form className="create-items-card" onSubmit={handleSubmit} encType="multipart/form-data">
+      <form
+        className="create-items-card"
+        onSubmit={handleSubmit}
+        encType="multipart/form-data"
+      >
         <div className="create-items-card-heading">
           <div>
             <p className="create-items-step">YOUR LISTING</p>
             <h2>Item details</h2>
           </div>
-          <span className="create-items-required-note">* Required fields</span>
+          <span className="create-items-required-note">
+            * Required fields
+          </span>
         </div>
 
         <label className="create-items-upload">
@@ -80,28 +131,42 @@ function CreateItems() {
             name="image"
             accept="image/*"
             required
-            onChange={(event) => setImage(event.target.files?.[0] ?? null)}
+            onChange={handleImageChange}
           />
+
           <span className="create-items-upload-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h2l1.2-1.5h6.6L16.5 6h2A1.5 1.5 0 0 1 20 7.5v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5v-10Z" />
               <circle cx="12" cy="12.5" r="3.2" />
             </svg>
           </span>
+
           <span className="create-items-upload-copy">
-            <strong>{image ? image.name : "Add a clear photo of your item"}</strong>
-            <span>{image ? "Photo selected" : "Choose a file · JPG, PNG or WebP"}</span>
+            <strong>
+              {image ? image.name : "Add a clear photo of your item"}
+            </strong>
+            <span>
+              {image ? "Photo selected" : "Choose a file · JPG, PNG or WebP"}
+            </span>
           </span>
-          <span className="create-items-upload-action">Browse files</span>
+
+          <span className="create-items-upload-action">
+            Browse files
+          </span>
         </label>
 
         <div className="create-items-fields">
+
           <label className="create-items-field">
             <span>Item category <b>*</b></span>
-            <select required value={itemsName} onChange={(event) => setItemsName(event.target.value)}>
+            <select
+              required
+              value={itemsName}
+              onChange={(event) => setItemsName(event.target.value)}
+            >
               <option value="" disabled>Select a category</option>
               <option value="Mobile">Mobile</option>
-              <option value="Gagit">Gadget</option>
+              <option value="Gadget">Gadget</option>
               <option value="Game">Game</option>
               <option value="Tools">Tools</option>
               <option value="Laptop">Laptop</option>
@@ -121,7 +186,7 @@ function CreateItems() {
             <span>Price <b>*</b></span>
             <span className="create-items-price-row">
               <span className="create-items-price-input">
-                <span aria-hidden="true">$</span>
+                <span aria-hidden="true">₹</span>
                 <input
                   type="number"
                   name="price"
@@ -133,6 +198,7 @@ function CreateItems() {
                   onChange={(event) => setPrice(event.target.value)}
                 />
               </span>
+
               <select
                 aria-label="Price period"
                 value={priceUnit}
@@ -149,7 +215,7 @@ function CreateItems() {
             <span>Description <b>*</b></span>
             <textarea
               name="description"
-              placeholder="Tell people what is your condition about security of your items ."
+              placeholder="Tell people about your item and condition for your items "
               rows={4}
               maxLength={800}
               required
@@ -160,7 +226,10 @@ function CreateItems() {
 
           <label className="create-items-field">
             <span>Availability <b>*</b></span>
-            <select value={availability} onChange={(event) => setAvailability(event.target.value)}>
+            <select
+              value={availability}
+              onChange={(event) => setAvailability(event.target.value)}
+            >
               <option value="available">Available to borrow</option>
               <option value="Not available">Not available</option>
               <option value="available only for sell">Available for sale</option>
@@ -169,7 +238,10 @@ function CreateItems() {
 
           <label className="create-items-field">
             <span>Condition <b>*</b></span>
-            <select value={condition} onChange={(event) => setCondition(event.target.value)}>
+            <select
+              value={condition}
+              onChange={(event) => setCondition(event.target.value)}
+            >
               <option value="good">Good</option>
               <option value="usable">Usable</option>
             </select>
@@ -189,23 +261,38 @@ function CreateItems() {
 
           <label className="create-items-field">
             <span>Payment method <b>*</b></span>
-            <select value={paymentOption} onChange={(event) => setPaymentOption(event.target.value)}>
+            <select
+              value={paymentOption}
+              onChange={(event) => setPaymentOption(event.target.value)}
+            >
               <option value="offline">Pay in person</option>
               <option value="online">Pay online</option>
             </select>
           </label>
+
         </div>
 
-        {error && <p className="create-items-message create-items-error" role="alert">{error}</p>}
-        {success && <p className="create-items-message create-items-success" role="status">{success}</p>}
+        {error && (
+          <p className="create-items-message create-items-error" role="alert">
+            {error}
+          </p>
+        )}
+
+        {success && (
+          <p className="create-items-message create-items-success" role="status">
+            {success}
+          </p>
+        )}
 
         <div className="create-items-form-footer">
           <p>Your listing will be visible to BorrowItems members.</p>
+
           <button type="submit" disabled={loading}>
             {loading ? "Publishing…" : "Publish item"}
             {!loading && <span aria-hidden="true">→</span>}
           </button>
         </div>
+
       </form>
     </section>
   );
