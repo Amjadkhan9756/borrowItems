@@ -1,0 +1,215 @@
+#root main.min-w-0 .create-items-page {
+  position: relative;
+  isolation: isolate;
+  width: calc(100% + 32px);
+  max-width: none;
+  min-height: calc(100vh - 110px);
+  margin: -16px;
+  overflow: hidden;
+  padding: clamp(36px, 5vw, 68px) clamp(16px, 5vw, 64px) 64px;
+  background:
+    radial-gradient(ellipse 34rem 22rem at 12% 27%, rgb(107 39 19 / 23%), transparent 75%),
+    radial-gradient(ellipse 34rem 38rem at 62% 40%, rgb(117 132 122 / 12%), transparent 74%),
+    radial-gradient(ellipse 24rem 30rem at 66% 38%, rgb(28 69 70 / 8%), transparent 74%),
+    #030404;
+  color: #f3f3f0;
+}
+
+#root main.min-w-0 .create-items-page::before {
+  position: absolute;
+  z-index: -1;
+  top: -34%;
+  left: 36%;
+  width: min(78vw, 1060px);
+  height: 138%;
+  border: 1px solid rgb(218 226 216 / 14%);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 42% 30%, rgb(214 222 211 / 8%), transparent 36%),
+    linear-gradient(113deg, transparent 44%, rgb(210 220 208 / 7%) 48%, rgb(5 6 5 / 2%) 50%, transparent 55%);
+  box-shadow:
+    inset 18px 0 30px -28px rgb(223 231 218 / 48%),
+    inset -28px 0 36px -32px rgb(171 183 169 / 36%),
+    0 0 80px -58px rgb(210 220 204 / 44%);
+  content: "";
+  pointer-events: none;
+  transform: rotate(-24deg);
+}
+
+#root main.min-w-0 .create-items-page::after {
+  position: absolute;
+  z-index: -1;
+  inset: -20% -12% 0;
+  background:
+    radial-gradient(ellipse 86% 28% at 62% 15%, transparent 54%, rgb(205 215 198 / 12%) 55%, transparent 57%),
+    radial-gradient(ellipse 88% 31% at 58% 23%, transparent 53%, rgb(165 179 158 / 10%) 54%, transparent 56%),
+    radial-gradient(ellipse 92% 34% at 54% 31%, transparent 52%, rgb(214 223 207 / 8%) 53%, transparent 55%),
+    linear-gradient(180deg, transparent 50%, #030404 100%);
+  filter: blur(2px);
+  content: "";
+  pointer-events: none;
+  transform: rotate(-10deg);
+}
+
+#root main.min-w-0 .create-items-intro,
+#root main.min-w-0 .create-items-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 820px);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+#root main.min-w-0 .create-items-intro {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+#root main.min-w-0 .create-items-eyebrow,
+#root main.min-w-0 .create-items-step {
+  color: #b7c0b1;
+}
+
+#root main.min-w-0 .create-items-intro h1 {
+  color: #f4f4f1;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+
+#root main.min-w-0 .create-items-intro > p:last-child {
+  margin-right: auto;
+  margin-left: auto;
+  color: #b0b4ad;
+}
+
+#root main.min-w-0 .create-items-card {
+  border-color: rgb(210 219 205 / 15%);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(195 207 188 / 5%), transparent 55%),
+    linear-gradient(145deg, rgb(15 17 15 / 94%), rgb(6 7 6 / 96%) 78%);
+  box-shadow: 0 28px 80px -48px rgb(198 210 191 / 22%), 0 24px 70px -38px rgb(0 0 0 / 95%);
+  backdrop-filter: blur(14px);
+}
+
+#root main.min-w-0 .create-items-card-heading h2 {
+  color: #f0f1ed;
+}
+
+#root main.min-w-0 .create-items-required-note,
+#root main.min-w-0 .create-items-form-footer p {
+  color: #9da39a;
+}
+
+#root main.min-w-0 .create-items-upload {
+  border-color: rgb(194 205 185 / 30%);
+  background: rgb(190 202 182 / 3%);
+}
+
+#root main.min-w-0 .create-items-upload:hover,
+#root main.min-w-0 .create-items-upload:focus-within {
+  border-color: rgb(217 226 208 / 62%);
+  background: rgb(190 202 182 / 7%);
+}
+
+#root main.min-w-0 .create-items-upload-icon {
+  border-color: rgb(194 205 185 / 18%);
+  background: rgb(190 202 182 / 8%);
+  color: #c8d0c1;
+}
+
+#root main.min-w-0 .create-items-upload-action {
+  color: #d7dad4;
+}
+
+#root main.min-w-0 .create-items-field > span:first-child {
+  color: #d9dcd6;
+}
+
+#root main.min-w-0 .create-items-field > span:first-child b {
+  color: #c4cdbd;
+}
+
+#root main.min-w-0 .create-items-field input,
+#root main.min-w-0 .create-items-field select,
+#root main.min-w-0 .create-items-field textarea,
+#root main.min-w-0 .create-items-price-input,
+#root main.min-w-0 .create-items-price-row > select {
+  border-color: rgb(255 255 255 / 13%);
+  background-color: #090a09;
+  color: #f0f1ed;
+}
+
+#root main.min-w-0 .create-items-field input:focus,
+#root main.min-w-0 .create-items-field select:focus,
+#root main.min-w-0 .create-items-field textarea:focus,
+#root main.min-w-0 .create-items-price-input:focus-within,
+#root main.min-w-0 .create-items-price-row > select:focus {
+  border-color: #c3cdbb;
+  box-shadow: 0 0 0 3px rgb(195 205 187 / 13%);
+}
+
+#root main.min-w-0 .create-items-price-input > span {
+  color: #c7d0c1;
+}
+
+#root main.min-w-0 .create-items-error {
+  border-color: rgb(225 135 118 / 32%);
+  background: rgb(79 31 25 / 22%);
+  color: #efb0a1;
+}
+
+#root main.min-w-0 .create-items-success {
+  border-color: rgb(190 202 182 / 24%);
+  background: rgb(190 202 182 / 7%);
+  color: #d2dacb;
+}
+
+#root main.min-w-0 .create-items-form-footer {
+  border-top-color: rgb(255 255 255 / 11%);
+}
+
+#root main.min-w-0 .create-items-form-footer button {
+  border-color: rgb(255 255 255 / 33%);
+  background: linear-gradient(115deg, #e6e9e2, #b5beb0);
+  box-shadow: 0 10px 28px -14px rgb(202 214 194 / 42%);
+  color: #10120f;
+}
+
+#root main.min-w-0 .create-items-form-footer button:hover:not(:disabled) {
+  background: linear-gradient(115deg, #f3f4f1, #c7d0c1);
+  box-shadow: 0 12px 30px -12px rgb(202 214 194 / 55%);
+}
+
+#root main.min-w-0 .create-items-form-footer button:focus-visible {
+  outline-color: rgb(215 225 207 / 55%);
+}
+
+@media (max-width: 600px) {
+  #root main.min-w-0 .create-items-page {
+    min-height: calc(100vh - 100px);
+    padding: 38px 16px 44px;
+  }
+
+  #root main.min-w-0 .create-items-page::before {
+    top: -15%;
+    left: 17%;
+    width: 120vw;
+    height: 90%;
+  }
+
+  #root main.min-w-0 .create-items-intro {
+    margin-bottom: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root main.min-w-0 .create-items-upload,
+  #root main.min-w-0 .create-items-form-footer button {
+    transition: none;
+  }
+}

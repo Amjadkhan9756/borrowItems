@@ -5,6 +5,7 @@ import { GoogleOAuthProvider } from '@react-oauth/google'
 import App from './App.tsx'
 import './index.css'
 import './styles/borrowitems-ui.css'
+import './styles/metallic-page.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

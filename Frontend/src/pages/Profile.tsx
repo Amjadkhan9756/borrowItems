@@ -106,14 +106,14 @@ export default function Profile() {
 
   if (loading) {
     return (
-      <section className="profile-page mx-auto w-full max-w-5xl">
+      <section className="profile-page metallic-page p-4 sm:p-8">
         <div className="h-48 animate-pulse rounded-2xl border border-slate-200 bg-white" />
       </section>
     );
   }
 
   return (
-    <section className="profile-page mx-auto w-full max-w-5xl">
+    <section className="profile-page metallic-page p-4 sm:p-8">
       <div className="mb-5 sm:mb-7">
         <p className="mb-1.5 text-sm font-semibold text-teal-700">Account</p>
         <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">My profile</h1>

@@ -1,6 +1,7 @@
 
 import axios from "axios";
 import { useState, type FormEvent, type ChangeEvent } from "react";
+import "./CreateItems.css";
 
 const API_URL = "http://localhost:3000";
 

@@ -1,0 +1,102 @@
+.metallic-page {
+  position: relative;
+  isolation: isolate;
+  width: calc(100% + 32px);
+  max-width: none;
+  min-height: calc(100vh - 110px);
+  margin: -16px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 34rem 22rem at 12% 27%, rgb(107 39 19 / 23%), transparent 75%),
+    radial-gradient(ellipse 34rem 38rem at 62% 40%, rgb(117 132 122 / 12%), transparent 74%),
+    radial-gradient(ellipse 24rem 30rem at 66% 38%, rgb(28 69 70 / 8%), transparent 74%),
+    #030404;
+  color: #f3f3f0;
+}
+
+.metallic-page::before {
+  position: absolute;
+  z-index: -1;
+  top: -34%;
+  left: 36%;
+  width: min(78vw, 1060px);
+  height: 138%;
+  border: 1px solid rgb(218 226 216 / 14%);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 42% 30%, rgb(214 222 211 / 8%), transparent 36%),
+    linear-gradient(113deg, transparent 44%, rgb(210 220 208 / 7%) 48%, rgb(5 6 5 / 2%) 50%, transparent 55%);
+  box-shadow:
+    inset 18px 0 30px -28px rgb(223 231 218 / 48%),
+    inset -28px 0 36px -32px rgb(171 183 169 / 36%),
+    0 0 80px -58px rgb(210 220 204 / 44%);
+  content: "";
+  pointer-events: none;
+  transform: rotate(-24deg);
+}
+
+.metallic-page::after {
+  position: absolute;
+  z-index: -1;
+  inset: -20% -12% 0;
+  background:
+    radial-gradient(ellipse 86% 28% at 62% 15%, transparent 54%, rgb(205 215 198 / 12%) 55%, transparent 57%),
+    radial-gradient(ellipse 88% 31% at 58% 23%, transparent 53%, rgb(165 179 158 / 10%) 54%, transparent 56%),
+    radial-gradient(ellipse 92% 34% at 54% 31%, transparent 52%, rgb(214 223 207 / 8%) 53%, transparent 55%),
+    linear-gradient(180deg, transparent 50%, #030404 100%);
+  filter: blur(2px);
+  content: "";
+  pointer-events: none;
+  transform: rotate(-10deg);
+}
+
+.profile-page > div:first-child,
+.profile-page > .profile-card,
+.profile-page > [role="alert"],
+.profile-page > [role="status"] {
+  width: min(100%, 960px);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+#root main.min-w-0 .profile-page.metallic-page {
+  isolation: auto;
+  overflow: visible;
+}
+
+#root main.min-w-0 .profile-page.metallic-page::before {
+  z-index: 0;
+  top: -4%;
+  left: 36%;
+  width: 58%;
+  height: 108%;
+}
+
+#root main.min-w-0 .profile-page.metallic-page::after {
+  z-index: 0;
+  inset: -4% -2% 0;
+}
+
+#root main.min-w-0 .profile-page.metallic-page > :not(.profile-modal) {
+  position: relative;
+  z-index: 1;
+}
+
+.profile-page > div:first-child h1 {
+  color: #f3f3f0;
+}
+
+.your-items-page {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .metallic-page::before {
+    top: -15%;
+    left: 17%;
+    width: 120vw;
+    height: 90%;
+  }
+}

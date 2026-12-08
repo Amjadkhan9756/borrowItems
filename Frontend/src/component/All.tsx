@@ -62,7 +62,7 @@ export function All() {
   return (
     <section
       aria-labelledby="all-items-title"
-      className="min-h-[60vh] bg-[#070d0c] px-4 py-8 text-[#e7f2ef] sm:px-8 sm:py-12"
+      className="metallic-page min-h-[60vh] px-4 py-8 text-[#e7f2ef] sm:px-8 sm:py-12"
     >
       <div className="mx-auto max-w-[1240px]">
         <header className="mb-8 flex flex-wrap items-end justify-between gap-5 border-b border-[#1c302c] pb-7 sm:mb-10 sm:pb-8">
