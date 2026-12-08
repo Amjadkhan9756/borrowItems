@@ -4,7 +4,7 @@ import type { Request, Response } from "express";
 import itemsModel from "../models/items.model.js";
 import type { AuthRequest } from "../middleware/auth.js";
 import uploadImage from "../utility/uploadImage.js";
-
+import userModel from "../models/auth.model.js";
 export const createItems = async (req: AuthRequest, res: Response) => {
     try {
 
@@ -83,7 +83,57 @@ export const getItems = async (req: Request, res: Response) => {
     }
 }
 
+const getItemsByUserId = async (req: AuthRequest, res: Response) => {
+    try {
+        const userId = req.user?.id;
+
+        if (!userId) {
+            return res.status(401).json({
+                success: false,
+                message: "Authentication required"
+            });
+        }
+
+        const user = await userModel.findById(userId);
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
+        }
+
+        // Find all items belonging to this user
+        const userItems = await itemsModel.find({ userId });
+
+        return res.status(200).json({
+            youItems: userItems,
+            success: true,
+            message: "Items found successfully"
+        });
+
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json({
+            success: false,
+            message: "Could not find items"
+        });
+    }
+};
+
+
+
+
+
+
+
+
+
+
+
+
 export default {
     createItems,
     getItems,
+    getItemsByUserId,
 };
