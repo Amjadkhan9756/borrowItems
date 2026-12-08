@@ -1,61 +1,63 @@
+import axios from "axios";
+import { useEffect, useState } from "react";
 import {
   ArrowDown,
   Check,
   Clock3,
-  Dice5,
-  Guitar,
   MapPin,
   ShieldCheck,
   Sprout,
-  Tent,
   Wrench,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const featuredItems = [
-  {
-    name: "Cordless drill",
-    category: "Tools",
-    detail: "18V · 2 batteries",
-    distance: "0.8 mi away",
-    price: "$8",
-    unit: "day",
-    colors: "from-[#f4d8c0] to-[#e9b995]",
-    icon: Wrench,
-  },
-  {
-    name: "Camping tent",
-    category: "Outdoor",
-    detail: "4 person · waterproof",
-    distance: "1.2 mi away",
-    price: "$15",
-    unit: "day",
-    colors: "from-[#d9e3ce] to-[#b9c9a8]",
-    icon: Tent,
-  },
-  {
-    name: "Board game",
-    category: "Games",
-    detail: "For 3–6 players",
-    distance: "1.5 mi away",
-    price: "$5",
-    unit: "day",
-    colors: "from-[#ead8b9] to-[#d9bd8f]",
-    icon: Dice5,
-  },
-  {
-    name: "Acoustic guitar",
-    category: "Music",
-    detail: "Full size · ready to play",
-    distance: "2.1 mi away",
-    price: "$12",
-    unit: "day",
-    colors: "from-[#e8d1c8] to-[#d8b3a5]",
-    icon: Guitar,
-  },
-];
+const API_URL = "http://localhost:3000";
+
+type Item = {
+  _id: string;
+  name: string;
+  Description: string;
+  image: string;
+  condition: string;
+  availability: string;
+  location: string;
+  price: string;
+  unit: string;
+};
+
+type ItemsResponse = {
+  allItems: Item[];
+};
 
 function Home() {
+  const [items, setItems] = useState<Item[]>([]);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchItems = async () => {
+      try {
+        const response = await axios.get<ItemsResponse>(`${API_URL}/api/getItems`);
+        if (!Array.isArray(response.data.allItems)) {
+          throw new Error("The server returned an invalid items response.");
+        }
+        setItems(response.data.allItems);
+      } catch (requestError: unknown) {
+        setError(
+          axios.isAxiosError<{ message?: string }>(requestError)
+            ? requestError.response?.data?.message ?? "Unable to load items. Please try again."
+            : requestError instanceof Error
+              ? requestError.message
+              : "Unable to load items. Please try again.",
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    void fetchItems();
+  }, []);
+
   return (
     <div className="home-page home-landing -mx-4 -my-5 min-h-screen bg-[#f7f6f1] px-4 pb-16 pt-8 text-[#24352d] sm:px-8 lg:-mx-8 lg:-my-8 lg:px-12 lg:pt-12">
       <div className="mx-auto max-w-[1240px]">
@@ -144,47 +146,49 @@ function Home() {
             </span>
           </div>
 
-          <div className="home-items-grid grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {featuredItems.map((item) => {
-              const ItemIcon = item.icon;
-
-              return (
+          {loading && <p role="status" className="text-sm text-[#69766b]">Loading available items…</p>}
+          {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+          {!loading && !error && items.length === 0 && (
+            <p className="text-sm text-[#69766b]">No items are available yet. Be the first to list one!</p>
+          )}
+          {!error && items.length > 0 && (
+            <div className="home-items-grid grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+              {items.map((item) => (
                 <article
-                  key={item.name}
+                  key={item._id}
                   className="home-item-card overflow-hidden rounded-2xl border border-[#e7e5dc] bg-white transition-transform duration-200 hover:-translate-y-1"
                 >
-                  <div className={`relative flex h-48 items-center justify-center bg-gradient-to-br ${item.colors}`}>
-                    <ItemIcon className="h-20 w-20 text-[#52644f] opacity-80" strokeWidth={1.2} aria-hidden="true" />
-                    <span className="absolute left-4 top-4 rounded-full bg-white/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#596657]">
-                      {item.category}
-                    </span>
+                  <div className="h-48 bg-[#e8e9df]">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                   <div className="p-5">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <h3 className="font-serif text-xl text-[#2c4033]">{item.name}</h3>
-                        <p className="mt-1 text-xs text-[#838a80]">{item.detail}</p>
+                        <p className="mt-1 text-xs text-[#838a80]">{item.condition}</p>
                       </div>
                       <p className="shrink-0 text-sm font-semibold text-[#31513b]">
-                        {item.price}<span className="font-normal text-[#8a9088]">/{item.unit}</span>
+                        ${item.price}<span className="font-normal text-[#8a9088]">/{item.unit}</span>
                       </p>
                     </div>
+                    <p className="mt-3 line-clamp-2 text-sm text-[#69766b]">{item.Description}</p>
                     <div className="mt-5 flex items-center justify-between border-t border-[#efeee9] pt-3 text-xs text-[#7b847a]">
                       <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="h-3.5 w-3.5" /> {item.distance}
+                        <MapPin className="h-3.5 w-3.5" /> {item.location}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <Clock3 className="h-3.5 w-3.5" /> Flexible pickup
+                        <Clock3 className="h-3.5 w-3.5" /> {item.availability}
                       </span>
                     </div>
                   </div>
                 </article>
-              );
-            })}
-          </div>
-          <p className="mt-5 text-xs text-[#838a80]">
-            A few examples of the kinds of things you can share with your community.
-          </p>
+              ))}
+            </div>
+          )}
         </section>
 
       </div>
