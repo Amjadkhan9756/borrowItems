@@ -29,6 +29,7 @@ import Printer from './component/Printer.tsx';
 import TV from './component/TV.tsx';
 import Other from './component/Other.tsx';
 import Saved from './pages/Saved.tsx';
+import Order from './pages/Order.tsx';
 function MainLayout() {
   return (
     <>
@@ -85,6 +86,7 @@ function App() {
           <Route path="/tv" element={<TV />} />
           <Route path="/other" element={<Other />} />
           <Route path="/saved" element={<Saved />} />
+          <Route path="/order" element={<Order />} />
         </Route>
 
         <Route path="/login" element={<Login onAuthenticated={handleAuthenticated} />} />

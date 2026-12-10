@@ -48,7 +48,7 @@ function Navbar() {
                             <NavLink to="/additem" className={linkStyle}>List an item</NavLink>
                         </li>
                         <li>
-                            <NavLink to="/yourorder" className={linkStyle}>Orders</NavLink>
+                            <NavLink to="/order" className={linkStyle}>Orders</NavLink>
                         </li>
                         <li>
                             <NavLink to="/chat" className={linkStyle}>Messages</NavLink>
