@@ -108,24 +108,30 @@ function Home() {
           </div>
 
           <div className="home-hero-art relative mx-auto grid min-h-[330px] w-full max-w-[520px] grid-cols-2 items-center gap-4 sm:min-h-[390px] sm:gap-5">
-            <article className="relative z-10 mt-10 rotate-[-3deg] rounded-[1.6rem] bg-[#0d1728] p-5 shadow-[0_20px_50px_-25px_rgba(0,0,0,0.8)] sm:mt-14 sm:p-7">
+            <article className="relative z-10 mt-10 rotate-[-3deg] rounded-[1.6rem] bg-[#0d1728] p-4 shadow-[0_20px_50px_-25px_rgba(0,0,0,0.8)] sm:mt-14 sm:p-5">
               <span className="inline-flex rounded-full bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#b8c5d8]">
                 Ready when you are
               </span>
               <div className="flex h-36 items-center justify-center text-[#72b5ff] sm:h-44" aria-hidden="true">
                 <Wrench className="h-20 w-20 stroke-[1.25] sm:h-24 sm:w-24" />
               </div>
-              <p className="font-sans text-xl font-semibold text-[#f0f4fb] sm:text-2xl">Tools for your next project</p>
+              <p className="font-sans text-xl font-semibold text-[#f0f4fb] sm:text-2xl">
+                <span className="block">Tools for your</span>
+                <span className="block">next project</span>
+              </p>
               <p className="mt-2 text-xs text-[#a5b0c0]">Borrow from someone just around the corner</p>
             </article>
-            <article className="relative -mt-2 rotate-[3deg] rounded-[1.6rem] bg-[#1a1515] p-5 shadow-[0_20px_50px_-25px_rgba(0,0,0,0.8)] sm:-mt-8 sm:p-7">
+            <article className="relative -mt-2 rotate-[3deg] rounded-[1.6rem] bg-[#1a1515] p-4 shadow-[0_20px_50px_-25px_rgba(0,0,0,0.8)] sm:-mt-8 sm:p-5">
               <span className="inline-flex rounded-full bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#d3b6a7]">
                 Share what you own
               </span>
               <div className="flex h-36 items-center justify-center text-[#ff9658] sm:h-44" aria-hidden="true">
                 <Sprout className="h-20 w-20 stroke-[1.25] sm:h-24 sm:w-24" />
               </div>
-              <p className="font-sans text-xl font-semibold text-[#f5eee9] sm:text-2xl">Give good things a new life</p>
+              <p className="font-sans text-xl font-semibold text-[#f5eee9] sm:text-2xl">
+                <span className="block">Give good</span>
+                <span className="block">things a new life</span>
+              </p>
               <p className="mt-2 text-xs text-[#b9a9a0]">Earn a little while helping your neighbors</p>
             </article>
             <div className="absolute -bottom-2 left-1/2 -z-0 h-24 w-24 -translate-x-1/2 rounded-full bg-[#ff713d]/40 blur-2xl sm:h-36 sm:w-36" />

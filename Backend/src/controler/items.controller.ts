@@ -123,7 +123,23 @@ const getItemsByUserId = async (req: AuthRequest, res: Response) => {
 
 
 
+//update items 
 
+
+
+
+//delete Items 
+
+const deleteItems = async (req: AuthRequest, res: Response) => {
+    try{
+    }catch(error){
+        console.log(error);
+        return res.status(500).json({
+            success: false,
+            message: "Could not delete items"
+        });
+    }
+}
 
 
 
