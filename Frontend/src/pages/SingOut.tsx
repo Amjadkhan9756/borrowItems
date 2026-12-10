@@ -115,7 +115,7 @@ function SignOut({ onSignOut }: SignOutProps) {
 
   return (
     <main
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 px-4"
+      className="signout-page relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 px-4"
       style={{ perspective: "1000px", colorScheme: "dark" }}
     >
       <style>{`

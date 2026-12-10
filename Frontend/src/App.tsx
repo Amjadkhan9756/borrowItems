@@ -38,7 +38,7 @@ function MainLayout() {
       <div className="flex flex-col lg:flex-row">
         <Sidebar />
 
-        <main className="min-w-0 flex-1 p-4">
+        <main className="metallic-canvas min-w-0 flex-1 p-4">
           <Outlet />
         </main>
       </div>

@@ -1,3 +1,11 @@
+:root {
+  --metallic-page-background:
+    radial-gradient(ellipse 34rem 22rem at 12% 27%, rgb(107 39 19 / 23%), transparent 75%),
+    radial-gradient(ellipse 34rem 38rem at 62% 40%, rgb(117 132 122 / 12%), transparent 74%),
+    radial-gradient(ellipse 24rem 30rem at 66% 38%, rgb(28 69 70 / 8%), transparent 74%),
+    #030404;
+}
+
 .metallic-page {
   position: relative;
   isolation: isolate;
@@ -6,15 +14,22 @@
   min-height: calc(100vh - 110px);
   margin: -16px;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 34rem 22rem at 12% 27%, rgb(107 39 19 / 23%), transparent 75%),
-    radial-gradient(ellipse 34rem 38rem at 62% 40%, rgb(117 132 122 / 12%), transparent 74%),
-    radial-gradient(ellipse 24rem 30rem at 66% 38%, rgb(28 69 70 / 8%), transparent 74%),
-    #030404;
+  background: var(--metallic-page-background);
   color: #f3f3f0;
 }
 
-.metallic-page::before {
+#root main.min-w-0.metallic-canvas {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100vh - 110px);
+  background: var(--metallic-page-background);
+  color: #f3f3f0;
+}
+
+.metallic-page::before,
+.metallic-canvas::before,
+.auth-page::before,
+.signout-page::before {
   position: absolute;
   z-index: -1;
   top: -34%;
@@ -35,7 +50,10 @@
   transform: rotate(-24deg);
 }
 
-.metallic-page::after {
+.metallic-page::after,
+.metallic-canvas::after,
+.auth-page::after,
+.signout-page::after {
   position: absolute;
   z-index: -1;
   inset: -20% -12% 0;
@@ -48,6 +66,113 @@
   content: "";
   pointer-events: none;
   transform: rotate(-10deg);
+}
+
+.metallic-canvas > * {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-page,
+.signout-page {
+  isolation: isolate;
+  background: var(--metallic-page-background);
+}
+
+.auth-page > .pointer-events-none,
+.signout-page > .pointer-events-none {
+  display: none;
+}
+
+#root .home-page.home-landing {
+  background: transparent;
+}
+
+#root .home-page.home-landing::before {
+  background: none;
+  mask-image: none;
+}
+
+.borrow-footer {
+  background: #030404;
+}
+
+.borrow-footer-panel {
+  border: 1px solid #20332e;
+  background: #101a18;
+}
+
+#root main.min-w-0 .profile-page > div:first-child > p {
+  color: #55ddc1;
+}
+
+#root main.min-w-0 .profile-card {
+  border-color: #20332e;
+  background: #101a18;
+}
+
+#root main.min-w-0 .profile-page > div:only-child {
+  border-color: #20332e;
+  background: #101a18;
+}
+
+#root main.min-w-0 .profile-card-content h2,
+#root main.min-w-0 .profile-shortcuts a > span:last-child > span:first-child {
+  color: #edf5f2;
+}
+
+#root main.min-w-0 .profile-card-content > .border-b,
+#root main.min-w-0 .profile-shortcuts {
+  border-color: #243630;
+}
+
+#root main.min-w-0 .profile-page [role="alert"] {
+  border-color: #60382f;
+  background: #1d1412;
+  color: #ffc1af;
+}
+
+#root main.min-w-0 .profile-page [role="status"] {
+  border-color: #20332e;
+  background: #0e1715;
+  color: #a8c9bc;
+}
+
+#root main.min-w-0 .profile-details > div,
+#root main.min-w-0 .profile-shortcuts > a {
+  border-color: #20332e;
+  background: #0e1715;
+}
+
+#root main.min-w-0 .profile-details dt,
+#root main.min-w-0 .profile-shortcuts a > span:last-child > span:last-child {
+  color: #9aa8a3;
+}
+
+#root main.min-w-0 .profile-details dd {
+  color: #dce8e2;
+}
+
+#root main.min-w-0 .profile-modal-card {
+  border-color: #20332e;
+  background: #101a18;
+  color: #e7f2ef;
+}
+
+#root .signout-page > section {
+  border-color: #20332e;
+  background: #101a18;
+  box-shadow: 0 24px 60px -24px rgb(0 0 0 / 85%);
+}
+
+#root .signout-page > section h1 {
+  background-image: linear-gradient(90deg, #a7f3d0, #55ddc1);
+}
+
+#root .signout-page > section button {
+  background: #55ddc1;
+  box-shadow: 0 6px 0 #1c3e36, 0 14px 28px -6px rgb(85 221 193 / 25%);
+  color: #08231d;
 }
 
 .profile-page > div:first-child,
@@ -93,7 +218,10 @@
 }
 
 @media (max-width: 600px) {
-  .metallic-page::before {
+  .metallic-page::before,
+  .metallic-canvas::before,
+  .auth-page::before,
+  .signout-page::before {
     top: -15%;
     left: 17%;
     width: 120vw;
