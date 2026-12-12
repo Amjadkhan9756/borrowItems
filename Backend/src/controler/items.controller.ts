@@ -125,10 +125,18 @@ const getItemsByUserId = async (req: AuthRequest, res: Response) => {
 
 //update items 
 
-const updateItems = async (req: Request, res: Response) => {
+
+const updateItems = async (req: AuthRequest, res: Response) => {
     try {
         const userId = req.user?.id;
         const itemsId = req.params.id;
+
+        if (!userId) {
+            return res.status(401).json({
+                success: false,
+                message: "Authentication required"
+            });
+        }
 
         const {
             name,
@@ -162,7 +170,7 @@ const updateItems = async (req: Request, res: Response) => {
         }
 
         // Check ownership
-        if (item.userId.toString() !== userId?.toString()) {
+        if (item.userId.toString() !== userId.toString()) {
             return res.status(403).json({
                 success: false,
                 message: "You are not authorized to update this item"
@@ -203,35 +211,42 @@ const updateItems = async (req: Request, res: Response) => {
         });
     }
 };
-//delete Items 
 
-const deleteItems = async (req: AuthRequest, res: Response) => {
+
+//getting updated Items 
+
+
+
+const getUpdatedItems = async (req: AuthRequest, res: Response) => {
     try {
         const userId = req.user?.id;
-        const itemsId = req.params.id;
 
         if (!userId) {
             return res.status(401).json({
                 success: false,
-                message: "Unauthorized"
+                message: "Authentication required"
             });
         }
 
-        const deletedItem = await itemsModel.findOneAndDelete({
-            _id: itemsId,
-            userId: userId
+        // Find only updated items belonging to this user
+        const items = await itemsModel.find({
+            userId,
+            $expr: {
+                $gt: ["$updatedAt", "$createdAt"] // this is comparing items if items have update any items then it will take that items if not then original updated> created
+            }
         });
 
-        if (!deletedItem) {
+        if (items.length === 0) {
             return res.status(404).json({
                 success: false,
-                message: "Item not found or you are not authorized"
+                message: "No updated items found"
             });
         }
 
         return res.status(200).json({
             success: true,
-            message: "Item deleted successfully"
+            message: "Updated items found successfully",
+            items
         });
 
     } catch (error) {
@@ -239,7 +254,7 @@ const deleteItems = async (req: AuthRequest, res: Response) => {
 
         return res.status(500).json({
             success: false,
-            message: "Could not delete item"
+            message: "Internal server error"
         });
     }
 };
@@ -255,5 +270,5 @@ export default {
     getItems,
     getItemsByUserId,
     updateItems,
-    deleteItems,
+    getUpdatedItems,
 };

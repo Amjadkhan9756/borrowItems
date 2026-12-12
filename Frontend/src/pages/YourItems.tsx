@@ -1,5 +1,11 @@
+
 import axios from "axios";
-import { useEffect, useState } from "react";
+import {
+  useEffect,
+  useState,
+  type FormEvent,
+  type ChangeEvent,
+} from "react";
 
 const API_URL = "http://localhost:3000";
 
@@ -42,6 +48,7 @@ function ItemCard({ item }: { item: UserItem }) {
           />
         )}
       </div>
+
       <div className="flex flex-1 flex-col p-5">
         <h2 className="break-words font-serif text-xl leading-tight text-[#edf5f2]">
           {item.name}
@@ -53,7 +60,6 @@ function ItemCard({ item }: { item: UserItem }) {
     </article>
   );
 }
-
 
 function ItemSkeleton() {
   return (
@@ -76,12 +82,20 @@ export default function YourItems() {
   const [error, setError] = useState("");
   const [yourItems, setYourItems] = useState<UserItem[]>([]);
 
+  const [image, setImage] = useState<File | null>(null);
+  const [itemsName, setItemsName] = useState("");
+  const [price, setPrice] = useState("");
+  const [availability, setAvailability] = useState("");
+  const [location, setLocation] = useState("");
+  const [updatedItems, setUpdatedItems] = useState<unknown>(null);
+
   useEffect(() => {
     const fetchYourItems = async () => {
       setLoading(true);
       setError("");
 
       const token = localStorage.getItem("token");
+
       if (!token) {
         setError("Please sign in to view your items.");
         setLoading(false);
@@ -118,6 +132,54 @@ export default function YourItems() {
   const showEmpty = !loading && !error && yourItems.length === 0;
   const showGrid = !loading && !error && yourItems.length > 0;
 
+  const handleUpdateSubmit = async (
+    e: FormEvent<HTMLFormElement>
+  ) => {
+    e.preventDefault();
+
+    const formData = new FormData();
+
+    if (image) {
+      formData.append("image", image);
+    }
+
+    formData.append("name", itemsName);
+    formData.append("price", price);
+    formData.append("availability", availability);
+    formData.append("location", location);
+
+    try {
+      setLoading(true);
+
+      const token = localStorage.getItem("token");
+
+      const res = await axios.put(
+        `${API_URL}/api/updateItems`,
+        formData,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      setUpdatedItems(res.data);
+
+    } catch (error) {
+      console.log(error);
+
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Image change handler
+  const handleImageChange = (
+    event: ChangeEvent<HTMLInputElement>
+  ): void => {
+    setImage(event.target.files?.[0] ?? null);
+  };
+
   return (
     <section
       aria-labelledby="your-items-title"
@@ -129,16 +191,19 @@ export default function YourItems() {
             <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#55ddc1]">
               Your community
             </p>
+
             <h1
               id="your-items-title"
               className="font-serif text-3xl tracking-tight text-[#f0f7f5] sm:text-4xl"
             >
               Your items
             </h1>
+
             <p className="mt-2 text-sm text-[#9aa8a3]">
               Manage the items you&apos;ve shared with your neighbours.
             </p>
           </div>
+
           {showGrid && (
             <span className="rounded-full border border-[#1c3e36] bg-[#0e1a17] px-3.5 py-2 text-sm font-medium text-[#75e7cb]">
               {yourItems.length} {yourItems.length === 1 ? "item" : "items"}
@@ -172,6 +237,7 @@ export default function YourItems() {
             <p className="font-serif text-2xl text-[#edf7f4]">
               You haven&apos;t listed any items yet
             </p>
+
             <p className="mt-2 text-sm text-[#9aa8a3]">
               Items you add will show up here.
             </p>
@@ -186,6 +252,8 @@ export default function YourItems() {
           </div>
         )}
       </div>
+
+     
     </section>
   );
 }

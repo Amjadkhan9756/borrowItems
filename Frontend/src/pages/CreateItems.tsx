@@ -32,7 +32,6 @@ function CreateItems() {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>("");
   const [success, setSuccess] = useState<string>("");
-  const [updatedItems, setUpdatedItems] = useState("");
 
 
   // Image change handler
