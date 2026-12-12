@@ -30,6 +30,7 @@ import TV from './component/TV.tsx';
 import Other from './component/Other.tsx';
 import Saved from './pages/Saved.tsx';
 import Order from './pages/Order.tsx';
+import About from './pages/About.tsx';
 function MainLayout() {
   return (
     <>
@@ -62,6 +63,7 @@ function App() {
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/home" element={<Home />} />
+          <Route path="/about" element={<About />} />
           <Route path="/items" element={<Home />} />
           <Route path="/chat" element={<Chat />} />
           <Route path="/createitems" element={<CreateItems />} />

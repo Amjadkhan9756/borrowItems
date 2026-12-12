@@ -1,5 +1,5 @@
 
-import { ClipboardList, Home as HomeIcon, MessageCircle, Plus, Search } from "lucide-react";
+import { ClipboardList, Home as HomeIcon, Info, MessageCircle, Plus, Search } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 
 function Navbar() {
@@ -53,6 +53,9 @@ function Navbar() {
                         <li>
                             <NavLink to="/chat" className={linkStyle}>Messages</NavLink>
                         </li>
+                        <li>
+                            <NavLink to="/about" className={linkStyle}>About</NavLink>
+                        </li>
                     </ul>
 
                     {/* Auth Links also  */}
@@ -98,6 +101,12 @@ function Navbar() {
                         <NavLink to="/chat" className={mobileLinkStyle}>
                             <MessageCircle className="h-5 w-5" strokeWidth={1.8} />
                             <span>Messages</span>
+                        </NavLink>
+                    </li>
+                    <li className="flex flex-1 justify-center">
+                        <NavLink to="/about" className={mobileLinkStyle}>
+                            <Info className="h-5 w-5" strokeWidth={1.8} />
+                            <span>About</span>
                         </NavLink>
                     </li>
                 </ul>
