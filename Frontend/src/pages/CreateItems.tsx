@@ -32,6 +32,7 @@ function CreateItems() {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>("");
   const [success, setSuccess] = useState<string>("");
+  const [category, setCategory] = useState("");
 
 
   // Image change handler
@@ -56,6 +57,7 @@ function CreateItems() {
     }
 
     const formData = new FormData();
+    formData.append("category", category);
 
     formData.append("image", image);
     formData.append("name", itemsName);
@@ -162,18 +164,17 @@ function CreateItems() {
           <label className="create-items-field">
             <span>Item category <b>*</b></span>
             <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
               required
-              value={itemsName}
-              onChange={(event) => setItemsName(event.target.value)}
             >
-              <option value="" disabled>Select a category</option>
+              <option value="">Select Category</option>
               <option value="Mobile">Mobile</option>
-              <option value="Gadget">Gadget</option>
-              <option value="Game">Game</option>
-              <option value="Tools">Tools</option>
               <option value="Laptop">Laptop</option>
+              <option value="Tool">Tool</option>
+              <option value="Game">Game</option>
               <option value="Camera">Camera</option>
-              <option value="Headphone">Headphones</option>
+              <option value="Headphone">Headphone</option>
               <option value="Watch">Watch</option>
               <option value="Book">Book</option>
               <option value="Charger">Charger</option>

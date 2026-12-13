@@ -1,31 +1,35 @@
+
 import mongoose from "mongoose";
 
 interface item {
-    userId: mongoose.Types.ObjectId,
-    name: String,
-    Description: String,
-    image: String,
-    condition: String,
-    price: String,
-    unit: String,
-    paymentOption: String,
-    availability: String,
-    location: String,
-
+    userId: mongoose.Types.ObjectId;
+    name: string;
+    Description: string;
+    image: string;
+    condition: string;
+    price: string;
+    unit: string;
+    paymentOption: string;
+    availability: string;
+    location: string;
+    category: string;
 }
+
 const itemsSchema = new mongoose.Schema<item>({
     userId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "authModel",
         required: true,
-
-
     },
     name: {
         type: String,
         required: true
     },
     Description: {
+        type: String,
+        required: true
+    },
+    category: {
         type: String,
         required: true
     },
@@ -44,24 +48,21 @@ const itemsSchema = new mongoose.Schema<item>({
     image: {
         type: String,
         required: true
-
     },
     condition: {
         type: String,
         required: true
-
     },
     availability: {
         type: String,
         required: true
-
     },
     location: {
         type: String,
         required: true
-
     }
-}, { timestamps: true })
+}, { timestamps: true });
 
 const items = mongoose.model("items", itemsSchema);
+
 export default items;

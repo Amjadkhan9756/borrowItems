@@ -11,15 +11,18 @@ export const createItems = async (req: AuthRequest, res: Response) => {
         const {
             name,
             Description,
+            category,
             condition,
-            availability,
-            location,
             price,
             unit,
-            paymentOption
+            paymentOption,
+            availability,
+            location
         } = req.body;
 
-        if (!req.user?.id) {
+        const userId = req.user?.id;
+
+        if (!userId) {
             return res.status(401).json({
                 message: "Authentication required"
             });
@@ -31,25 +34,28 @@ export const createItems = async (req: AuthRequest, res: Response) => {
             });
         }
 
+        // Upload image to Cloudinary
         const uploadedImage = await uploadImage(req.file.buffer);
 
-        const createItems = new itemsModel({
+        const newItem = new itemsModel({
+            userId,
             name,
             Description,
+            category,
             condition,
-            availability,
-            location,
             price,
             unit,
             paymentOption,
-            image: uploadedImage.secure_url,
-            userId: req.user.id
+            availability,
+            location,
+            image: uploadedImage
         });
 
-        await createItems.save();
+        await newItem.save();
 
         return res.status(201).json({
-            createdItem: createItems,
+            success: true,
+            createdItem: newItem,
             message: "Item added successfully",
         });
 
@@ -61,8 +67,6 @@ export const createItems = async (req: AuthRequest, res: Response) => {
         });
     }
 };
-
-
 
 export const getItems = async (req: Request, res: Response) => {
     try {
