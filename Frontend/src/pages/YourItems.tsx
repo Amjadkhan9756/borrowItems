@@ -174,7 +174,7 @@ function YourItems() {
   };
 
   return (
-    <section className="min-h-screen bg-[#091310] px-4 py-10 text-[#e7f2ef] sm:px-8">
+    <section className="min-h-screen  px-4 py-10 text-[#e7f2ef] sm:px-8">
 
       <div className="mx-auto max-w-7xl">
 
@@ -195,9 +195,6 @@ function YourItems() {
             </p>
           </div>
 
-          <div className="rounded-full border border-[#1c3e36] bg-[#101a18] px-4 py-2 text-sm font-medium text-[#75e7cb]">
-            {yourItems.length} Items
-          </div>
 
         </div>
 
@@ -385,7 +382,7 @@ function YourItems() {
                     <option >Available</option>
                   </select>
 
-                  
+
                 </div>
 
                 {/* Location */}
