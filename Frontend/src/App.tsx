@@ -28,7 +28,7 @@ import PC from './component/PC.tsx';
 import Printer from './component/Printer.tsx';
 import TV from './component/TV.tsx';
 import Other from './component/Other.tsx';
-import Saved from './pages/Saved.tsx';
+// import Saved from './pages/Saved.tsx';
 import Order from './pages/Order.tsx';
 import About from './pages/About.tsx';
 function MainLayout() {
@@ -87,7 +87,7 @@ function App() {
           <Route path="/printer" element={<Printer />} />
           <Route path="/tv" element={<TV />} />
           <Route path="/other" element={<Other />} />
-          <Route path="/saved" element={<Saved />} />
+          {/* <Route path="/saved" element={<Saved />} /> */}
           <Route path="/order" element={<Order />} />
         </Route>
 

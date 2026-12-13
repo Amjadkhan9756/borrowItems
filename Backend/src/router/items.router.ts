@@ -9,5 +9,6 @@ router.post("/createItems",upload.single("image"),requireAuth,itemsController.cr
 router.get("/getItems", itemsController.getItems);
 router.get("/getUserItems", requireAuth, itemsController.getItemsByUserId);
 router.put("/updateItems",upload.single("image"),requireAuth,itemsController.updateItems);
+router.get("/getUpdatedItems",requireAuth,itemsController.getUpdatedItems);
 
 export default router;

@@ -14,6 +14,9 @@ type UserItem = {
   name: string;
   Description: string;
   image: string;
+  price?: string;
+  availability?: string;
+  location?: string;
 };
 
 type UserItemsResponse = {
@@ -21,65 +24,15 @@ type UserItemsResponse = {
   message?: string;
 };
 
-type ApiErrorResponse = {
+type UpdatedItemsResponse = {
+  updatedItems: UserItem;
   message?: string;
 };
 
-function ItemCard({ item }: { item: UserItem }) {
-  const [imageFailed, setImageFailed] = useState(false);
-
-  return (
-    <article className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#20332e] bg-[#101a18] shadow-[0_12px_30px_-20px_rgba(0,0,0,0.8)] transition duration-200 hover:-translate-y-1 hover:border-[#397968] hover:shadow-[0_20px_38px_-22px_rgba(38,203,166,0.2)]">
-      <div className="relative h-48 overflow-hidden bg-[#0b1513]">
-        {imageFailed || !item.image ? (
-          <div
-            aria-hidden="true"
-            className="grid h-full w-full place-items-center text-5xl font-bold text-[#55ddc1]"
-          >
-            {item.name.charAt(0).toUpperCase()}
-          </div>
-        ) : (
-          <img
-            src={item.image}
-            alt={item.name}
-            loading="lazy"
-            onError={() => setImageFailed(true)}
-            className="block h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-          />
-        )}
-      </div>
-
-      <div className="flex flex-1 flex-col p-5">
-        <h2 className="break-words font-serif text-xl leading-tight text-[#edf5f2]">
-          {item.name}
-        </h2>
-        <p className="mt-3 line-clamp-3 text-sm leading-5 text-[#a1afaa]">
-          {item.Description}
-        </p>
-      </div>
-    </article>
-  );
-}
-
-function ItemSkeleton() {
-  return (
-    <div
-      aria-hidden="true"
-      className="animate-pulse overflow-hidden rounded-2xl border border-[#20332e] bg-[#101a18] motion-reduce:animate-none"
-    >
-      <div className="h-48 bg-[#0b1513]" />
-      <div className="p-5">
-        <div className="h-5 w-3/4 rounded bg-[#20332e]" />
-        <div className="mt-4 h-4 w-full rounded bg-[#20332e]" />
-        <div className="mt-2 h-4 w-3/5 rounded bg-[#20332e]" />
-      </div>
-    </div>
-  );
-}
-
-export default function YourItems() {
+function YourItems() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
   const [yourItems, setYourItems] = useState<UserItem[]>([]);
 
   const [image, setImage] = useState<File | null>(null);
@@ -87,55 +40,76 @@ export default function YourItems() {
   const [price, setPrice] = useState("");
   const [availability, setAvailability] = useState("");
   const [location, setLocation] = useState("");
-  const [updatedItems, setUpdatedItems] = useState<unknown>(null);
 
-  useEffect(() => {
-    const fetchYourItems = async () => {
+  const [selectedItemId, setSelectedItemId] = useState("");
+
+  const [updatedItems, setUpdatedItems] =
+    useState<UserItem | null>(null);
+
+  const token = localStorage.getItem("token");
+
+  const fetchYourItems = async () => {
+    try {
       setLoading(true);
       setError("");
 
-      const token = localStorage.getItem("token");
-
-      if (!token) {
-        setError("Please sign in to view your items.");
-        setLoading(false);
-        return;
-      }
-
-      try {
-        const response = await axios.get<UserItemsResponse>(
-          `${API_URL}/api/getUserItems`,
-          { headers: { Authorization: `Bearer ${token}` } },
-        );
-
-        if (!Array.isArray(response.data.youItems)) {
-          throw new Error("The server returned an invalid items response.");
+      const response = await axios.get<UserItemsResponse>(
+        `${API_URL}/api/getUserItems`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         }
+      );
 
-        setYourItems(response.data.youItems);
-      } catch (requestError: unknown) {
+      setYourItems(response.data.youItems);
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error)) {
         setError(
-          axios.isAxiosError<ApiErrorResponse>(requestError)
-            ? requestError.response?.data?.message ?? "Failed to fetch your items."
-            : requestError instanceof Error
-              ? requestError.message
-              : "Failed to fetch your items.",
+          error.response?.data?.message ?? "Failed to fetch items"
         );
-      } finally {
-        setLoading(false);
+      } else {
+        setError("Something went wrong");
       }
-    };
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!token) {
+      setError("Please sign in first");
+      setLoading(false);
+      return;
+    }
 
     void fetchYourItems();
   }, []);
 
-  const showEmpty = !loading && !error && yourItems.length === 0;
-  const showGrid = !loading && !error && yourItems.length > 0;
+  const handleEdit = (item: UserItem) => {
+    setSelectedItemId(item._id);
+    setItemsName(item.name);
+    setPrice(item.price ?? "");
+    setAvailability(item.availability ?? "");
+    setLocation(item.location ?? "");
+    setImage(null);
+  };
+
+  const handleImageChange = (
+    event: ChangeEvent<HTMLInputElement>
+  ) => {
+    setImage(event.target.files?.[0] ?? null);
+  };
 
   const handleUpdateSubmit = async (
     e: FormEvent<HTMLFormElement>
   ) => {
     e.preventDefault();
+
+    if (!selectedItemId) {
+      setError("Please select an item");
+      return;
+    }
 
     const formData = new FormData();
 
@@ -150,11 +124,10 @@ export default function YourItems() {
 
     try {
       setLoading(true);
+      setError("");
 
-      const token = localStorage.getItem("token");
-
-      const res = await axios.put(
-        `${API_URL}/api/updateItems`,
+      const response = await axios.put<UpdatedItemsResponse>(
+        `${API_URL}/api/updateItems/${selectedItemId}`,
         formData,
         {
           headers: {
@@ -163,97 +136,321 @@ export default function YourItems() {
         }
       );
 
-      setUpdatedItems(res.data);
+      setUpdatedItems(response.data.updatedItems);
 
-    } catch (error) {
-      console.log(error);
+      await getUpdatedItems();
 
+      setSelectedItemId("");
+      setImage(null);
+
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error)) {
+        setError(
+          error.response?.data?.message ?? "Failed to update item"
+        );
+      } else {
+        setError("Something went wrong");
+      }
     } finally {
       setLoading(false);
     }
   };
 
-  // Image change handler
-  const handleImageChange = (
-    event: ChangeEvent<HTMLInputElement>
-  ): void => {
-    setImage(event.target.files?.[0] ?? null);
+  const getUpdatedItems = async () => {
+    try {
+      const response = await axios.get<UserItemsResponse>(
+        `${API_URL}/api/getUpdatedItems`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      setYourItems(response.data.youItems);
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return (
-    <section
-      aria-labelledby="your-items-title"
-      className="metallic-page min-h-[60vh] px-4 py-8 text-[#e7f2ef] sm:px-8 sm:py-12"
-    >
-      <div className="mx-auto max-w-[1240px]">
-        <header className="mb-8 flex flex-wrap items-end justify-between gap-5 border-b border-[#1c302c] pb-7 sm:mb-10 sm:pb-8">
+    <section className="metallic-page min-h-[60vh] px-4 py-8 text-[#e7f2ef] sm:px-8 sm:py-12">
+      <div className="mx-auto max-w-7xl">
+
+        {/* Header */}
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-5 border-b border-[#20332e] pb-7">
+
           <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#55ddc1]">
-              Your community
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#55ddc1]">
+              Your Community
             </p>
 
-            <h1
-              id="your-items-title"
-              className="font-serif text-3xl tracking-tight text-[#f0f7f5] sm:text-4xl"
-            >
-              Your items
+            <h1 className="font-serif text-3xl font-bold tracking-tight text-[#f0f7f5] sm:text-4xl">
+              Your Items
             </h1>
 
             <p className="mt-2 text-sm text-[#9aa8a3]">
-              Manage the items you&apos;ve shared with your neighbours.
+              Manage the items you have shared with your neighbours.
             </p>
           </div>
 
-          {showGrid && (
-            <span className="rounded-full border border-[#1c3e36] bg-[#0e1a17] px-3.5 py-2 text-sm font-medium text-[#75e7cb]">
-              {yourItems.length} {yourItems.length === 1 ? "item" : "items"}
-            </span>
-          )}
-        </header>
-
-        {loading && (
-          <div
-            role="status"
-            aria-label="Loading your items"
-            className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-          >
-            {Array.from({ length: 6 }, (_, i) => (
-              <ItemSkeleton key={i} />
-            ))}
+          <div className="rounded-full border border-[#1c3e36] bg-[#101a18] px-4 py-2 text-sm font-medium text-[#75e7cb]">
+            {yourItems.length} Items
           </div>
-        )}
 
+        </div>
+
+        {/* Error */}
         {error && (
-          <div
-            role="alert"
-            className="rounded-2xl border border-[#60382f] bg-[#1d1412] px-5 py-4 text-sm text-[#ffc1af]"
-          >
+          <div className="mb-6 rounded-xl border border-red-900 bg-red-950/40 px-5 py-4 text-sm text-red-300">
             {error}
           </div>
         )}
 
-        {showEmpty && (
-          <div className="rounded-2xl border border-[#20332e] bg-[#0e1715] px-6 py-12 text-center">
-            <p className="font-serif text-2xl text-[#edf7f4]">
-              You haven&apos;t listed any items yet
-            </p>
-
-            <p className="mt-2 text-sm text-[#9aa8a3]">
-              Items you add will show up here.
+        {/* Loading */}
+        {loading && (
+          <div className="py-10 text-center">
+            <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[#20332e] border-t-[#55ddc1]" />
+            <p className="mt-4 text-sm text-[#9aa8a3]">
+              Loading your items...
             </p>
           </div>
         )}
 
-        {showGrid && (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {/* Empty */}
+        {!loading && yourItems.length === 0 && !error && (
+          <div className="rounded-2xl border border-[#20332e] bg-[#101a18] px-6 py-16 text-center">
+
+            <h2 className="font-serif text-2xl text-[#edf7f4]">
+              No Items Found
+            </h2>
+
+            <p className="mt-3 text-sm text-[#9aa8a3]">
+              You haven't added any items yet.
+            </p>
+
+          </div>
+        )}
+
+        {/* Items Grid */}
+        {!loading && yourItems.length > 0 && (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+
             {yourItems.map((item) => (
-              <ItemCard key={item._id} item={item} />
+              <div
+                key={item._id}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-[#20332e] bg-[#101a18] shadow-lg transition duration-300 hover:-translate-y-1 hover:border-[#397968] hover:shadow-[0_15px_35px_-15px_rgba(38,203,166,0.2)]"
+              >
+
+                {/* Image */}
+                <div className="relative h-52 overflow-hidden bg-[#0b1513]">
+
+                  {item.image ? (
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="grid h-full place-items-center text-5xl font-bold text-[#55ddc1]">
+                      {item.name.charAt(0).toUpperCase()}
+                    </div>
+                  )}
+
+                  <span className="absolute right-3 top-3 rounded-full border border-[#397968] bg-[#091310]/90 px-3 py-1 text-xs text-[#75e7cb]">
+                    {item.availability || "Item"}
+                  </span>
+
+                </div>
+
+                {/* Details */}
+                <div className="flex flex-1 flex-col p-5">
+
+                  <h2 className="break-words font-serif text-xl font-semibold text-[#edf5f2]">
+                    {item.name}
+                  </h2>
+
+                  <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#a1afaa]">
+                    {item.Description}
+                  </p>
+
+                  <div className="mt-4 space-y-2 text-sm text-[#9aa8a3]">
+
+                    {item.price && (
+                      <p>
+                        Price: <span className="text-[#75e7cb]">{item.price}</span>
+                      </p>
+                    )}
+
+                    {item.location && (
+                      <p className="truncate">
+                        Location: <span className="text-[#d1ded9]">{item.location}</span>
+                      </p>
+                    )}
+
+                  </div>
+
+                  {/* Edit Button */}
+                  <button
+                    type="button"
+                    onClick={() => handleEdit(item)}
+                    className="mt-auto w-full rounded-xl border border-[#28604f] bg-[#174b3f] px-4 py-3 mt-6 text-sm font-semibold text-[#a8f5df] transition hover:border-[#55ddc1] hover:bg-[#216b58] active:scale-[0.98]"
+                  >
+                    Edit Item
+                  </button>
+
+                </div>
+              </div>
             ))}
+
           </div>
         )}
-      </div>
 
-     
+        {/* Update Form */}
+        {selectedItemId && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 px-4 py-8 backdrop-blur-sm">
+
+            <div className="my-auto w-full max-w-2xl rounded-2xl border border-[#285448] bg-[#101a18] p-6 shadow-2xl sm:p-8">
+
+              {/* Form Header */}
+              <div className="mb-7 flex items-center justify-between border-b border-[#20332e] pb-5">
+
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-widest text-[#55ddc1]">
+                    Manage Listing
+                  </p>
+
+                  <h2 className="mt-2 font-serif text-2xl font-bold text-white">
+                    Update Item
+                  </h2>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedItemId("")}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#38544c] text-xl text-[#a1afaa] transition hover:bg-[#20332e] hover:text-white"
+                >
+                  &times;
+                </button>
+
+              </div>
+
+              <form
+                onSubmit={handleUpdateSubmit}
+                className="grid gap-5 sm:grid-cols-2"
+              >
+
+                {/* Item Name */}
+                <div>
+                  <label className="mb-2 block text-sm font-medium text-[#a1afaa]">
+                    Item Name
+                  </label>
+
+                  <input
+                    type="text"
+                    value={itemsName}
+                    onChange={(e) => setItemsName(e.target.value)}
+                    placeholder="Enter item name"
+                    className="w-full rounded-xl border border-[#294139] bg-[#0b1513] px-4 py-3 text-sm text-white outline-none transition placeholder:text-[#62716b] focus:border-[#55ddc1] focus:ring-2 focus:ring-[#55ddc1]/10"
+                  />
+                </div>
+
+                {/* Price */}
+                <div>
+                  <label className="mb-2 block text-sm font-medium text-[#a1afaa]">
+                    Price
+                  </label>
+
+                  <input
+                    type="text"
+                    value={price}
+                    onChange={(e) => setPrice(e.target.value)}
+                    placeholder="Enter price"
+                    className="w-full rounded-xl border border-[#294139] bg-[#0b1513] px-4 py-3 text-sm text-white outline-none transition placeholder:text-[#62716b] focus:border-[#55ddc1] focus:ring-2 focus:ring-[#55ddc1]/10"
+                  />
+                </div>
+
+                {/* Availability */}
+                <div>
+                  <label className="mb-2 block text-sm font-medium text-[#a1afaa]">
+                    Availability
+                  </label>
+
+                  <input
+                    type="text"
+                    value={availability}
+                    onChange={(e) => setAvailability(e.target.value)}
+                    placeholder="Enter availability"
+                    className="w-full rounded-xl border border-[#294139] bg-[#0b1513] px-4 py-3 text-sm text-white outline-none transition placeholder:text-[#62716b] focus:border-[#55ddc1] focus:ring-2 focus:ring-[#55ddc1]/10"
+                  />
+                </div>
+
+                {/* Location */}
+                <div>
+                  <label className="mb-2 block text-sm font-medium text-[#a1afaa]">
+                    Location
+                  </label>
+
+                  <input
+                    type="text"
+                    value={location}
+                    onChange={(e) => setLocation(e.target.value)}
+                    placeholder="Enter location"
+                    className="w-full rounded-xl border border-[#294139] bg-[#0b1513] px-4 py-3 text-sm text-white outline-none transition placeholder:text-[#62716b] focus:border-[#55ddc1] focus:ring-2 focus:ring-[#55ddc1]/10"
+                  />
+                </div>
+
+                {/* Image */}
+                <div className="sm:col-span-2">
+
+                  <label className="mb-2 block text-sm font-medium text-[#a1afaa]">
+                    Replace Item Image
+                  </label>
+
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleImageChange}
+                    className="w-full rounded-xl border border-[#294139] bg-[#0b1513] p-3 text-sm text-[#a1afaa] file:mr-4 file:rounded-lg file:border-0 file:bg-[#174b3f] file:px-4 file:py-2 file:text-sm file:font-medium file:text-[#a8f5df] hover:file:bg-[#216b58]"
+                  />
+
+                  {image && (
+                    <p className="mt-2 text-xs text-[#55ddc1]">
+                      Selected: {image.name}
+                    </p>
+                  )}
+
+                </div>
+
+                {/* Buttons */}
+                <div className="mt-3 flex flex-wrap gap-3 sm:col-span-2">
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="flex-1 rounded-xl bg-[#1c715b] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#258d70] disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {loading ? "Updating..." : "Save Changes"}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedItemId("")}
+                    className="rounded-xl border border-[#38544c] px-6 py-3 text-sm font-medium text-[#a1afaa] transition hover:bg-[#20332e] hover:text-white"
+                  >
+                    Cancel
+                  </button>
+
+                </div>
+
+              </form>
+            </div>
+          </div>
+        )}
+
+      </div>
     </section>
   );
 }
+
+export default YourItems;

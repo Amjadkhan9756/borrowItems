@@ -2,11 +2,10 @@ import { NavLink } from "react-router-dom";
 
 const pages = [
   { name: "All", to: "/all" },
-  { name: "Gagit", to: "/gagit" },
-  { name: "Game", to: "/game" },
-  { name: "Tool", to: "/tool" },
   { name: "Mobile", to: "/mobile" },
   { name: "Laptop", to: "/laptop" },
+  { name: "Tool", to: "/tool" },
+  { name: "Game", to: "/game" },
   { name: "Camera", to: "/camera" },
   { name: "Headphone", to: "/headphone" },
   { name: "Watch", to: "/watch" },

@@ -39,12 +39,12 @@ function Sidebar() {
                         <span>Your Items</span>
                     </NavLink>
                 </li>
-                <li>
+                {/* <li>
                     <NavLink to="/saved" className={linkStyle}>
                         <Heart className="h-4 w-4 shrink-0" strokeWidth={1.7} />
                         <span>Saved</span>
                     </NavLink>
-                </li>
+                </li> */}
             </ul>
             <p className="borrow-sidebar-heading mb-2 mt-7 text-[12px] font-medium text-slate-600">Filters</p>
             <label className="borrow-sidebar-filter flex items-center gap-2 py-1 text-[12px] text-slate-600">
