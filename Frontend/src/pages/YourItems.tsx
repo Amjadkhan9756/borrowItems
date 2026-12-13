@@ -25,7 +25,7 @@ type UserItemsResponse = {
 };
 
 type UpdatedItemsResponse = {
-  updatedItems: UserItem;
+  item: UserItem;
   message?: string;
 };
 
@@ -42,9 +42,6 @@ function YourItems() {
   const [location, setLocation] = useState("");
 
   const [selectedItemId, setSelectedItemId] = useState("");
-
-  const [updatedItems, setUpdatedItems] =
-    useState<UserItem | null>(null);
 
   const token = localStorage.getItem("token");
 
@@ -136,9 +133,11 @@ function YourItems() {
         }
       );
 
-      setUpdatedItems(response.data.updatedItems);
-
-      await getUpdatedItems();
+      setYourItems((items) =>
+        items.map((item) =>
+          item._id === response.data.item._id ? response.data.item : item
+        )
+      );
 
       setSelectedItemId("");
       setImage(null);
@@ -153,23 +152,6 @@ function YourItems() {
       }
     } finally {
       setLoading(false);
-    }
-  };
-
-  const getUpdatedItems = async () => {
-    try {
-      const response = await axios.get<UserItemsResponse>(
-        `${API_URL}/api/getUpdatedItems`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-
-      setYourItems(response.data.youItems);
-    } catch (error) {
-      console.log(error);
     }
   };
 
@@ -375,14 +357,24 @@ function YourItems() {
                   <label className="mb-2 block text-sm font-medium text-[#a1afaa]">
                     Availability
                   </label>
+                  <select value={availability}
+                    onChange={(e) => setAvailability(e.target.value)}
+                    className="w-full rounded-xl border border-[#294139] bg-[#0b1513] px-4 py-3 text-sm text-white outline-none transition placeholder:text-[#62716b] focus:border-[#55ddc1] focus:ring-2 focus:ring-[#55ddc1]/10"
 
-                  <input
+
+                  >
+                    <option>Available</option>
+                    <option>Not Available</option>
+
+                  </select>
+
+                  {/* <input
                     type="text"
                     value={availability}
                     onChange={(e) => setAvailability(e.target.value)}
                     placeholder="Enter availability"
                     className="w-full rounded-xl border border-[#294139] bg-[#0b1513] px-4 py-3 text-sm text-white outline-none transition placeholder:text-[#62716b] focus:border-[#55ddc1] focus:ring-2 focus:ring-[#55ddc1]/10"
-                  />
+                  /> */}
                 </div>
 
                 {/* Location */}

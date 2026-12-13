@@ -17,7 +17,6 @@ app.use(cors({
     origin: "http://localhost:5173",
     credentials: true
 }));
-connectDB();
 app.use(express.json());
 
 
@@ -36,6 +35,15 @@ app.get('/', (req, res) => {
     res.send('server running!')
 })
 
-app.listen(3000, () => {
-    console.log('Server is running on port 3000');
-})  
+const startServer = async () => {
+    await connectDB();
+
+    app.listen(3000, () => {
+        console.log('Server is running on port 3000');
+    });
+};
+
+startServer().catch((error: unknown) => {
+    console.error('Failed to start server:', error);
+    process.exitCode = 1;
+});
