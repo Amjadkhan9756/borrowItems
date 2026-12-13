@@ -4,6 +4,8 @@ import { useState, type FormEvent, type ChangeEvent } from "react";
 import "./CreateItems.css";
 
 const API_URL = "http://localhost:3000";
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 
 // API response type
 interface CreateItemResponse {
@@ -39,7 +41,29 @@ function CreateItems() {
   const handleImageChange = (
     event: ChangeEvent<HTMLInputElement>
   ): void => {
-    setImage(event.target.files?.[0] ?? null);
+    const selectedImage = event.target.files?.[0] ?? null;
+
+    if (!selectedImage) {
+      setImage(null);
+      return;
+    }
+
+    if (!ALLOWED_IMAGE_TYPES.includes(selectedImage.type)) {
+      setImage(null);
+      event.currentTarget.value = "";
+      setError("Choose a JPEG, PNG, WebP, or GIF image.");
+      return;
+    }
+
+    if (selectedImage.size > MAX_IMAGE_SIZE) {
+      setImage(null);
+      event.currentTarget.value = "";
+      setError("Choose an image smaller than 5 MB.");
+      return;
+    }
+
+    setImage(selectedImage);
+    setError("");
   };
 
   // Form submit handler
@@ -133,7 +157,7 @@ function CreateItems() {
           <input
             type="file"
             name="image"
-            accept="image/*"
+            accept="image/jpeg,image/png,image/webp,image/gif"
             required
             onChange={handleImageChange}
           />
@@ -150,7 +174,7 @@ function CreateItems() {
               {image ? image.name : "Add a clear photo of your item"}
             </strong>
             <span>
-              {image ? "Photo selected" : "Choose a file · JPG, PNG or WebP"}
+              {image ? "Photo selected" : "JPG, PNG, WebP or GIF · max 5 MB"}
             </span>
           </span>
 
@@ -218,13 +242,18 @@ function CreateItems() {
             <span>Description <b>*</b></span>
             <textarea
               name="description"
-              placeholder="Tell people about your item and condition for your items "
+              aria-describedby="create-items-description-help"
+              placeholder="Include your condition ,tell what is your condition about you Item ."
               rows={4}
               maxLength={800}
               required
               value={itemsDescription}
               onChange={(event) => setItemsDescription(event.target.value)}
             />
+            <span id="create-items-description-help" className="create-items-field-help">
+              Mention useful details and any known issues. Avoid personal or
+              sensitive information. {itemsDescription.length}/800
+            </span>
           </label>
 
           <label className="create-items-field">
@@ -260,6 +289,9 @@ function CreateItems() {
               value={location}
               onChange={(event) => setLocation(event.target.value)}
             />
+            <span className="create-items-field-help">
+              Share a general area only; arrange the exact pickup place privately.
+            </span>
           </label>
 
           <label className="create-items-field">

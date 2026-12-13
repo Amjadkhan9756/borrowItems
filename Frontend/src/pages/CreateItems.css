@@ -213,3 +213,9 @@
     transition: none;
   }
 }
+
+#root main.min-w-0 .create-items-field-help {
+  color: #9da39a;
+  font-size: 11px;
+  line-height: 1.6;
+}
