@@ -48,7 +48,7 @@ export const createItems = async (req: AuthRequest, res: Response) => {
             paymentOption,
             availability,
             location,
-            image: uploadedImage
+            image: uploadedImage.secure_url
         });
 
         await newItem.save();

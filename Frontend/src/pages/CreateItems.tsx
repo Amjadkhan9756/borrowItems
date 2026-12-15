@@ -83,6 +83,7 @@ function CreateItems() {
     const formData = new FormData();
     formData.append("category", category);
 
+    formData.append("itemsName", itemsName);
     formData.append("image", image);
     formData.append("name", itemsName);
     formData.append("Description", itemsDescription);
@@ -184,6 +185,19 @@ function CreateItems() {
         </label>
 
         <div className="create-items-fields">
+
+          <label className="create-items-field create-items-field-wide">
+            <span>Item name <b>*</b></span>
+            <input
+              type="text"
+              name="name"
+              placeholder="e.g. Cordless drill"
+              required
+              maxLength={100}
+              value={itemsName}
+              onChange={(event) => setItemsName(event.target.value)}
+            />
+          </label>
 
           <label className="create-items-field">
             <span>Item category <b>*</b></span>

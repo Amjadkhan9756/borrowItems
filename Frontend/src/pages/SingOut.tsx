@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import type { CSSProperties, MouseEvent } from "react";
+import { Link, useNavigate } from 'react-router-dom';
 
 interface SignOutProps {
   onSignOut?: () => void;
@@ -31,14 +32,14 @@ const CUBES: {
   delay: number;
   color: keyof typeof COLORS;
 }[] = [
-  { size: 90, top: 8, left: 10, spin: 26, float: 7, delay: 0, color: "indigo" },
-  { size: 50, top: 22, left: 78, spin: 18, float: 6, delay: -3, color: "fuchsia" },
-  { size: 130, top: 62, left: 6, spin: 34, float: 9, delay: -5, color: "cyan" },
-  { size: 70, top: 70, left: 70, spin: 22, float: 8, delay: -2, color: "amber" },
-  { size: 36, top: 12, left: 48, spin: 16, float: 5, delay: -4, color: "emerald" },
-  { size: 100, top: 48, left: 88, spin: 30, float: 10, delay: -7, color: "rose" },
-  { size: 44, top: 84, left: 40, spin: 20, float: 6, delay: -1, color: "indigo" },
-];
+    { size: 90, top: 8, left: 10, spin: 26, float: 7, delay: 0, color: "indigo" },
+    { size: 50, top: 22, left: 78, spin: 18, float: 6, delay: -3, color: "fuchsia" },
+    { size: 130, top: 62, left: 6, spin: 34, float: 9, delay: -5, color: "cyan" },
+    { size: 70, top: 70, left: 70, spin: 22, float: 8, delay: -2, color: "amber" },
+    { size: 36, top: 12, left: 48, spin: 16, float: 5, delay: -4, color: "emerald" },
+    { size: 100, top: 48, left: 88, spin: 30, float: 10, delay: -7, color: "rose" },
+    { size: 44, top: 84, left: 40, spin: 20, float: 6, delay: -1, color: "indigo" },
+  ];
 
 const FACES = [
   "rotateY(0deg)",
@@ -87,11 +88,14 @@ function Cube({
 }
 
 function SignOut({ onSignOut }: SignOutProps) {
+  const navigate = useNavigate();
+
   const cardRef = useRef<HTMLElement>(null);
 
   const handleSignOut = () => {
     localStorage.removeItem("token");
     onSignOut?.();
+    navigate('/home');
   };
 
   const handleMove = (e: MouseEvent<HTMLElement>) => {
