@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import "./Home.css";
+import { SaveButton } from "../component/SaveButton";
 
 const API_URL = "http://localhost:3000";
 
@@ -165,11 +166,16 @@ function Home() {
                   key={item._id}
                   className="home-item-card overflow-hidden rounded-2xl border border-white/10 bg-[#10141d] transition-transform duration-200 hover:-translate-y-1"
                 >
-                  <div className="home-item-media h-48 bg-[#0b1019]">
+                  <div className="home-item-media relative h-48 bg-[#0b1019]">
                     <img
                       src={item.image}
                       alt={item.name}
                       className="home-item-image h-full w-full object-cover"
+                    />
+                    <SaveButton
+                      itemId={item._id}
+                      itemName={item.name}
+                      className="home-item-save absolute right-3 top-3"
                     />
                   </div>
                   <div className="home-item-content p-5">

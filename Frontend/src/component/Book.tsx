@@ -64,11 +64,11 @@ export default function Book() {
         </p>
 
         <h1 className="font-serif text-3xl font-bold tracking-tight text-[#edf5f2] sm:text-4xl">
-          Mobile
+          Book
         </h1>
 
         <p className="mt-2 text-sm text-[#9aa8a3]">
-          Find mobile devices available to borrow from your neighbours.
+          Find Book devices available to borrow from your neighbours.
         </p>
       </div>
 
@@ -76,11 +76,11 @@ export default function Book() {
       {filteredItems.length === 0 && (
         <div className="rounded-2xl border border-[#20332e] bg-[#101a18] px-6 py-12 text-center">
           <h2 className="font-serif text-xl text-[#edf5f2]">
-            No mobile items available.
+            No Book items available.
           </h2>
 
           <p className="mt-2 text-sm text-[#9aa8a3]">
-            Check back later for available mobile devices.
+            Check back later for available Book devices.
           </p>
         </div>
       )}
