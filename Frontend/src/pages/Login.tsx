@@ -61,7 +61,7 @@ const Login: FC<LoginProps> = ({ onAuthenticated }) => {
 
     try {
       const res = await axios.post(
-        'http://localhost:3000/auth/api/google',
+        '/auth/api/google',
         { code },
         {
           headers: {
@@ -93,7 +93,7 @@ const Login: FC<LoginProps> = ({ onAuthenticated }) => {
 
     try {
       const res = await axios.post(
-        'http://localhost:3000/auth/api/login',
+        '/auth/api/login',
         { email: email.trim(), password }
       );
 

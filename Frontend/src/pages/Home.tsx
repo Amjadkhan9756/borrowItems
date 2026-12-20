@@ -13,7 +13,7 @@ import { Link } from "react-router-dom";
 import "./Home.css";
 import { SaveButton } from "../component/SaveButton";
 
-const API_URL = "http://localhost:3000";
+const API_URL = "";
 
 type Item = {
   _id: string;

@@ -6,7 +6,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 
-const API_URL = "http://localhost:3000";
+const API_URL = "";
 
 type Item = {
   _id: string;
@@ -17,10 +17,6 @@ type Item = {
   price: string;
   unit: string;
   location: string;
-};
-
-type ItemsResponse = {
-  allItems: Item[];
 };
 
 export default function Headphone() {

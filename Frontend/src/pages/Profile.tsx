@@ -13,7 +13,7 @@ type ProfileData = {
   createdAt: string;
 };
 
-const API_URL = 'http://localhost:3000';
+const API_URL = '';
 
 export default function Profile() {
   const [profile, setProfile] = useState<ProfileData | null>(null);

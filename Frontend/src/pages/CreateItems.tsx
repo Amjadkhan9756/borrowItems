@@ -3,7 +3,7 @@ import axios from "axios";
 import { useState, type FormEvent, type ChangeEvent } from "react";
 import "./CreateItems.css";
 
-const API_URL = "http://localhost:3000";
+const API_URL = "";
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 

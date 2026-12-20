@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import { SaveButton } from "../component/SaveButton";
 import { getSavedItemIds, SAVED_ITEMS_KEY } from "../utils/savedItems";
 
-const API_URL = "http://localhost:3000";
+const API_URL = "";
 
 type Item = {
   _id: string;

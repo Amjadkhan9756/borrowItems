@@ -7,7 +7,7 @@ import {
   type ChangeEvent,
 } from "react";
 
-const API_URL = "http://localhost:3000";
+const API_URL = "";
 
 type UserItem = {
   _id: string;
@@ -42,9 +42,6 @@ function YourItems() {
   const [location, setLocation] = useState("");
 
   const [selectedItemId, setSelectedItemId] = useState("");
-
-  const [updatedItems, setUpdatedItems] =
-    useState<UserItem | null>(null);
 
   const token = localStorage.getItem("token");
 
@@ -126,7 +123,7 @@ function YourItems() {
       setLoading(true);
       setError("");
 
-      const response = await axios.put<UpdatedItemsResponse>(
+      await axios.put<UpdatedItemsResponse>(
         `${API_URL}/api/updateItems/${selectedItemId}`,
         formData,
         {
@@ -135,8 +132,6 @@ function YourItems() {
           },
         }
       );
-
-      setUpdatedItems(response.data.updatedItems);
 
       await getUpdatedItems();
 

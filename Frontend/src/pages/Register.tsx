@@ -33,7 +33,7 @@ const Register: FC<RegisterProps> = ({ onAuthenticated }) => {
 
     try {
       const res = await axios.post(
-        'http://localhost:3000/auth/api/register',
+        '/auth/api/register',
         { name, email: email.trim(), password, number }
       );
       onAuthenticated?.(res.data.token);

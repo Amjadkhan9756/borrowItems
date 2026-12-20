@@ -14,7 +14,7 @@ import cors from "cors"
 
 const app = express();
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: process.env.CORS_ORIGIN || "http://localhost:5173",
     credentials: true
 }));
 app.use(express.json());
@@ -35,11 +35,16 @@ app.get('/', (req, res) => {
     res.send('server running!')
 })
 
+app.get('/health', (_req, res) => {
+    res.status(200).json({ status: 'ok' })
+})
+
 const startServer = async () => {
     await connectDB();
 
-    app.listen(3000, () => {
-        console.log('Server is running on port 3000');
+    const port = Number(process.env.PORT || 3000);
+    app.listen(port, () => {
+        console.log(`Server is running on port ${port}`);
     });
 };
 
