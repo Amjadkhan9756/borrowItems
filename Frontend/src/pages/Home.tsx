@@ -13,7 +13,6 @@ import { Link } from "react-router-dom";
 import "./Home.css";
 import { SaveButton } from "../component/SaveButton";
 
-const API_URL = "";
 
 type Item = {
   _id: string;
@@ -39,7 +38,7 @@ function Home() {
   useEffect(() => {
     const fetchItems = async () => {
       try {
-        const response = await axios.get<ItemsResponse>(`${API_URL}/api/getItems`);
+        const response = await axios.get<ItemsResponse>(`/api/getItems`);
         if (!Array.isArray(response.data.allItems)) {
           throw new Error("The server returned an invalid items response.");
         }

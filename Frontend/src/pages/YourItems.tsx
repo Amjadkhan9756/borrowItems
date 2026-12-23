@@ -7,7 +7,6 @@ import {
   type ChangeEvent,
 } from "react";
 
-const API_URL = "";
 
 type UserItem = {
   _id: string;
@@ -51,7 +50,7 @@ function YourItems() {
       setError("");
 
       const response = await axios.get<UserItemsResponse>(
-        `${API_URL}/api/getUserItems`,
+        `/api/getUserItems`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -124,7 +123,7 @@ function YourItems() {
       setError("");
 
       await axios.put<UpdatedItemsResponse>(
-        `${API_URL}/api/updateItems/${selectedItemId}`,
+        `/api/updateItems/${selectedItemId}`,
         formData,
         {
           headers: {
@@ -154,7 +153,7 @@ function YourItems() {
   const getUpdatedItems = async () => {
     try {
       const response = await axios.get<UserItemsResponse>(
-        `${API_URL}/api/getUpdatedItems`,
+        `/api/getUpdatedItems`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

@@ -13,7 +13,6 @@ type ProfileData = {
   createdAt: string;
 };
 
-const API_URL = '';
 
 export default function Profile() {
   const [profile, setProfile] = useState<ProfileData | null>(null);
@@ -35,7 +34,7 @@ export default function Profile() {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const response = await axios.get(`${API_URL}/api/profile`, {
+        const response = await axios.get(`/api/profile`, {
           headers: authHeaders(),
         });
         setProfile(response.data.profile);
@@ -82,7 +81,7 @@ export default function Profile() {
       if (image) formData.append('image', image);
 
       const response = await axios.put(
-        `${API_URL}/api/updateUserProfile`,
+        `\/api/updateUserProfile`,
         formData,
         { headers: authHeaders() },
       );
