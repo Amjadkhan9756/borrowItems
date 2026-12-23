@@ -80,7 +80,7 @@ jobs:
         with:
           context: ./Backend
           file: ./Backend/Dockerfile
-          push: true
+          push: false
 
       - name: Build Frontend Image
         uses: docker/build-push-action@v6
