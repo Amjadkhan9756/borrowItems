@@ -51,6 +51,8 @@ services:
   frontend:
     build:
       context: ./Frontend
+      args:
+        VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID:-}
     image: amjadkhann/borrowitems:frontend-latest
 
     container_name: borrowitems-frontend

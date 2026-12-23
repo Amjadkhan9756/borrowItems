@@ -61,6 +61,16 @@ jobs:
             type=raw,value=${{ matrix.component }}-latest
             type=sha,prefix=${{ matrix.component }}-sha-,format=short
 
+      - name: Verify Google OAuth client ID
+        if: matrix.project == 'Frontend'
+        env:
+          VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
+        run: |
+          if [ -z "$VITE_GOOGLE_CLIENT_ID" ]; then
+            echo "::error::Set the VITE_GOOGLE_CLIENT_ID repository variable before publishing the frontend image."
+            exit 1
+          fi
+
       - name: Build and Push Docker Image
         uses: docker/build-push-action@v6
         with:
