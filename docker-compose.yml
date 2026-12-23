@@ -5,7 +5,7 @@ services:
     # - image: Names the image that will be created.
     build:
       context: ./Backend
-    image: amjadkhann/borrowitems:backend-latest
+    image: "ghcr.io/amjadkhan9756/borrowitems-backend:${IMAGE_TAG:-latest}"
     # - container_name: Gives your container a fixed name.
     # - restart: Automatically restarts it if it stops, unless you manually stop it.
     container_name: borrowitems-backend
@@ -51,7 +51,7 @@ services:
   frontend:
     build:
       context: ./Frontend
-    image: amjadkhann/borrowitems:frontend-latest
+    image: "ghcr.io/amjadkhan9756/borrowitems-frontend:${IMAGE_TAG:-latest}"
 
     container_name: borrowitems-frontend
 
