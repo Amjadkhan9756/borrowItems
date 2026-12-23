@@ -16,7 +16,7 @@ RUN npm run build
 # Stage 2: Production application
 #it is used to download node version and name of prodution 
 FROM node:24-alpine AS production 
-#Creates and sets /app as the working directory inside the container.
+#it is used to Creates and sets /app as the working directory inside the container.
 WORKDIR /app
 #Sets the environment to production.
 ENV NODE_ENV=production
