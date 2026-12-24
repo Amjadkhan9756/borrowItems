@@ -3,7 +3,7 @@
 import axios, { AxiosHeaders, type AxiosResponse } from 'axios';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import Register from '../pages/Register';
+import Register from '../src/pages/Register';
 
 vi.mock('axios', async (importOriginal) => {
   const actual = await importOriginal<typeof import('axios')>();
