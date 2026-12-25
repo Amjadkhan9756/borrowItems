@@ -1,68 +1,108 @@
+import mongoose, { Schema, Document } from "mongoose";
 
-import mongoose from "mongoose";
+export interface IItems extends Document {
+  userId: mongoose.Types.ObjectId;
+  category: string;
+  name: string;
+  Description: string;
+  condition: string;
+  price: number;
+  unit: string;
+  paymentOption: string;
+  availability: string;
+  image: string;
+  location: string;
 
-interface item {
-    userId: mongoose.Types.ObjectId;
-    name: string;
-    Description: string;
-    image: string;
-    condition: string;
-    price: string;
-    unit: string;
-    paymentOption: string;
-    availability: string;
-    location: string;
-    category: string;
+  coordinates?: {
+    latitude: number;
+    longitude: number;
+  };
+
+  createdAt: Date;
+  updatedAt: Date;
 }
 
-const itemsSchema = new mongoose.Schema<item>({
+const itemsSchema = new mongoose.Schema<IItems>(
+  {
     userId: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "authModel",
-        required: true,
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
     },
-    name: {
-        type: String,
-        required: true
-    },
-    Description: {
-        type: String,
-        required: true
-    },
-    category: {
-        type: String,
-        required: true
-    },
-    paymentOption: {
-        type: String,
-        required: true
-    },
-    price: {
-        type: String,
-        required: true
-    },
-    unit: {
-        type: String,
-        required: true
-    },
-    image: {
-        type: String,
-        required: true
-    },
-    condition: {
-        type: String,
-        required: true
-    },
-    availability: {
-        type: String,
-        required: true
-    },
-    location: {
-        type: String,
-        required: true
-    }
-}, { timestamps: true });
 
-const items = mongoose.model("items", itemsSchema);
+    category: {
+      type: String,
+      required: true,
+    },
+
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
+    Description: {
+      type: String,
+      required: true,
+    },
+
+    condition: {
+      type: String,
+      required: true,
+    },
+
+    price: {
+      type: Number,
+      required: true,
+    },
+
+    unit: {
+      type: String,
+      required: true,
+    },
+
+    paymentOption: {
+      type: String,
+      required: true,
+    },
+
+    availability: {
+      type: String,
+      required: true,
+    },
+
+    image: {
+      type: String,
+      required: true,
+    },
+
+    location: {
+      type: String,
+      required: true,
+    },
+
+    coordinates: {
+      type: new Schema(
+        {
+          latitude: {
+            type: Number,
+            required: true,
+          },
+          longitude: {
+            type: Number,
+            required: true,
+          },
+        },
+        { _id: false }
+      ),
+      required: false,
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+const items = mongoose.model<IItems>("items", itemsSchema);
 
 export default items;
