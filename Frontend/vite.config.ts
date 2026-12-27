@@ -7,8 +7,8 @@ export default defineConfig({
   plugins: [react(),tailwindcss()],
   server: {
     proxy: {
-      '/api': 'http://localhost:3000',
-      '/auth/api': 'http://localhost:3000',
+      '/api': 'https://borrowitems.onrender.com',
+      '/auth/api': 'https://borrowitems.onrender.com',
     },
     // proxy: {
     //   '/api': 'http://localhost:3000',
