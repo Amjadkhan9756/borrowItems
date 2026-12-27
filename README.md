@@ -128,7 +128,7 @@ On a deployment machine, provide the required `Backend/.env` and project-root `.
 
 ## Render Backend Deployment
 
-Create a Render Web Service for this repository with the repository root as its root directory. Use `npm install` as the build command and `npm start` as the start command. The root install builds the backend, and the start command launches its compiled server. Configure the backend environment variables in Render, including `MONGO_URI` and `JWT_SECRET`.
+Create a Render Web Service with `Backend` as its root directory, `npm install --include=dev` as the build command, and `npm start` as the start command. Backend installation runs the TypeScript build before startup. Alternatively, use the repository root with `npm install` and `npm start`. Configure the backend environment variables in Render, including `MONGO_URI` and `JWT_SECRET`.
 
 ## 🔐 Security
 

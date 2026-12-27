@@ -2,7 +2,7 @@
   "name": "borrow-items",
   "private": true,
   "scripts": {
-    "postinstall": "npm --prefix Backend ci && npm --prefix Backend run build",
+    "postinstall": "npm --prefix Backend ci --include=dev",
     "start": "npm --prefix Backend start"
   }
 }
