@@ -10,5 +10,9 @@ export default defineConfig({
       '/api': 'http://localhost:3000',
       '/auth/api': 'http://localhost:3000',
     },
+    // proxy: {
+    //   '/api': 'http://localhost:3000',
+    //   '/auth/api': 'http://localhost:3000',
+    // },
   },
 })

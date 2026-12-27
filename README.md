@@ -126,6 +126,10 @@ docker compose push
 
 On a deployment machine, provide the required `Backend/.env` and project-root `.env` values, then run `docker compose pull` followed by `docker compose up -d`. Configure Google OAuth with the deployed site's authorized JavaScript origin, and use HTTPS for public deployments.
 
+## Render Backend Deployment
+
+Create a Render Web Service for this repository with the repository root as its root directory. Use `npm install` as the build command and `npm start` as the start command. The root install builds the backend, and the start command launches its compiled server. Configure the backend environment variables in Render, including `MONGO_URI` and `JWT_SECRET`.
+
 ## 🔐 Security
 
 - JWT-based authentication
