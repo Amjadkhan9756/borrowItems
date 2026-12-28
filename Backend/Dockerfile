@@ -6,7 +6,7 @@ WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm ci
+RUN npm pkg delete scripts.postinstall && npm ci
 
 COPY . .
 
@@ -26,7 +26,8 @@ COPY package*.json ./
 #- npm ci: Installs dependencies using your lock file.
 #- --omit=dev: Skips development dependencies.
 #- npm cache clean --force: Cleans npm's cache to reduce image size
-RUN npm ci --omit=dev \
+RUN npm pkg delete scripts.postinstall \
+    && npm ci --omit=dev \
     && npm cache clean --force
 
 COPY --from=builder /app/dist ./dist
