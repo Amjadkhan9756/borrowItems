@@ -5,6 +5,50 @@ import itemsModel from "../models/items.model.js";
 import type { AuthRequest } from "../middleware/auth.js";
 import uploadImage from "../utility/uploadImage.js";
 import userModel from "../models/auth.model.js";
+
+
+// for location 
+function parseCoordinates(
+    value: unknown
+): { latitude: number; longitude: number } | null {
+    let coordinates = value;
+
+    if (typeof coordinates === "string") {
+        try {
+            coordinates = JSON.parse(coordinates);
+        } catch {
+            return null;
+        }
+    }
+
+    if (
+        typeof coordinates !== "object" ||
+        coordinates === null ||
+        Array.isArray(coordinates) ||
+        !("latitude" in coordinates) ||
+        !("longitude" in coordinates)
+    ) {
+        return null;
+    }
+
+    const { latitude, longitude } = coordinates;
+
+    if (
+        typeof latitude !== "number" ||
+        !Number.isFinite(latitude) ||
+        latitude < -90 ||
+        latitude > 90 ||
+        typeof longitude !== "number" ||
+        !Number.isFinite(longitude) ||
+        longitude < -180 ||
+        longitude > 180
+    ) {
+        return null;
+    }
+
+    return { latitude, longitude };
+}
+
 export const createItems = async (req: AuthRequest, res: Response) => {
     try {
 
@@ -34,6 +78,18 @@ export const createItems = async (req: AuthRequest, res: Response) => {
             });
         }
 
+        const hasCoordinates =
+            req.body.coordinates !== undefined && req.body.coordinates !== "";
+        const coordinates = hasCoordinates
+            ? parseCoordinates(req.body.coordinates)
+            : undefined;
+
+        if (hasCoordinates && !coordinates) {
+            return res.status(400).json({
+                message: "Pickup coordinates are invalid"
+            });
+        }
+
         // Upload image to Cloudinary
         const uploadedImage = await uploadImage(req.file.buffer);
 
@@ -48,6 +104,7 @@ export const createItems = async (req: AuthRequest, res: Response) => {
             paymentOption,
             availability,
             location,
+            coordinates,
             image: uploadedImage.secure_url
         });
 
