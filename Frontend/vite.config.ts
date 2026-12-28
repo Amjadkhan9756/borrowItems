@@ -11,6 +11,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': 'https://borrowitems.onrender.com',
+      '/auth/api': 'https://borrowitems.onrender.com',
     },
 
   },
