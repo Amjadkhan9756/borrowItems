@@ -115,23 +115,23 @@
       );
     };
 
-    // const handleLiveTracking = () => {
-    //   setError("");
+    const handleLiveTracking = () => {
+      setError("");
 
-    //   if (!isLiveTracking && !navigator.geolocation) {
-    //     setError("Your browser does not support location detection.");
-    //     return;
-    //   }
+      if (!isLiveTracking && !navigator.geolocation) {
+        setError("Your browser does not support location detection.");
+        return;
+      }
 
-    //   if (isLiveTracking) {
-    //     latestLivePosition.current = null;
-    //   } else {
-    //     addressRef.current = "";
-    //     setAddress("");
-    //   }
+      if (isLiveTracking) {
+        latestLivePosition.current = null;
+      } else {
+        addressRef.current = "";
+        setAddress("");
+      }
 
-    //   setIsLiveTracking((tracking) => !tracking);
-    // };
+      setIsLiveTracking((tracking) => !tracking);
+    };
 
     const handleManualAddress = () => {
       const selectedAddress = manualAddress.trim();
