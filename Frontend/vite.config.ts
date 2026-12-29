@@ -10,8 +10,8 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      '/api': 'https://borrowitems.onrender.com',
-      '/auth/api': 'https://borrowitems.onrender.com',
+      '/api': 'http://localhost:3000/',
+      '/auth/api': 'http://localhost:3000/',
     },
 
   },
