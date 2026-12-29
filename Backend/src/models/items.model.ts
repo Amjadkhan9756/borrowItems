@@ -1,3 +1,4 @@
+
 import mongoose, { Schema, Document } from "mongoose";
 
 export interface IItems extends Document {
@@ -8,7 +9,13 @@ export interface IItems extends Document {
   condition: string;
   price: number;
   unit: string;
-  paymentOption: string;
+  paymentOption: "UPI" | "Cash" | "Both";
+
+  paymentDetails: {
+    upiId: string;
+    qrCode: string;
+  };
+
   availability: string;
   image: string;
   location: string;
@@ -54,6 +61,7 @@ const itemsSchema = new mongoose.Schema<IItems>(
     price: {
       type: Number,
       required: true,
+      min: 0,
     },
 
     unit: {
@@ -63,7 +71,20 @@ const itemsSchema = new mongoose.Schema<IItems>(
 
     paymentOption: {
       type: String,
+      enum: ["UPI", "Cash", "Both"],
       required: true,
+      default: "UPI",
+    },
+
+    paymentDetails: {
+      upiId: {
+        type: String,
+        trim: true,
+      },
+
+      qrCode: {
+        type: String,
+      },
     },
 
     availability: {
