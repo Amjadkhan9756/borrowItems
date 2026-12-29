@@ -1,5 +1,4 @@
 
-import Footer from './Footer.tsx';
 import Navbar from './Navbars/Navbar.tsx';
 import NewNavbar from './Navbars/NewNavbar.tsx';
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
@@ -43,7 +42,6 @@ function MainLayout() {
           <Outlet />
         </main>
       </div>
-      <Footer />
     </>
   );
 }
