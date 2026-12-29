@@ -1,12 +1,29 @@
 
+
+
+
+
+
+
+
+
 name: BorrowItems CI
 
 on:
   push:
-    branches: [main]
-    tags: ["v*"]
+    branches:
+      - main
+      - payment
+      - Location
+      - testing
+      - Order
+    tags:
+      - "v*"
+
   pull_request:
-    branches: [main]
+    branches:
+      - main
+
   workflow_dispatch:
 
 permissions:
@@ -108,22 +125,36 @@ jobs:
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # name: BorrowItems CI
 
 # on:
 #   push:
-#     branches:
-#       - main
-#       - payment
-#       - Location
-#       - testing
-#     tags:
-#       - "v*"
-
+#     branches: [main]
+#     tags: ["v*"]
 #   pull_request:
-#     branches:
-#       - main
-
+#     branches: [main]
 #   workflow_dispatch:
 
 # permissions:
@@ -207,3 +238,12 @@ jobs:
 #           push: false
 #           build-args: |
 #             VITE_GOOGLE_CLIENT_ID=${{ vars.VITE_GOOGLE_CLIENT_ID }}
+
+
+
+
+
+
+
+
+
