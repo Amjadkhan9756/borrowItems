@@ -250,7 +250,7 @@
             {loading ? "Getting location..." : "Use current location"}
           </button>
 
-          {/* <button
+          <button
             type="button"
             onClick={handleLiveTracking}
             aria-pressed={isLiveTracking}
@@ -262,7 +262,7 @@
             }}
           >
             {isLiveTracking ? "Stop live location" : "Use live location"}
-          </button> */}
+          </button>
         </div>
 
         <div style={{ display: "grid", gap: "8px" }}>
