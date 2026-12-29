@@ -3,10 +3,18 @@ name: BorrowItems CI
 
 on:
   push:
-    branches: [main]
-    tags: ["v*"]
+    branches:
+      - main
+      - payment
+      - Location
+      - testing
+    tags:
+      - "v*"
+
   pull_request:
-    branches: [main]
+    branches:
+      - main
+
   workflow_dispatch:
 
 permissions:
