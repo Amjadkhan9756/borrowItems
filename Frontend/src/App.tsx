@@ -1,6 +1,7 @@
 import { Order, } from './Allorder/Order.tsx';
 import { YourOrder } from './Allorder/YourOrder.tsx';
 import Navbar from './Navbars/Navbar.tsx';
+import SignOut from './pages/SingOut.tsx';
 import Footer from './Footer.tsx';
 import NewNavbar from './Navbars/NewNavbar.tsx';
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
