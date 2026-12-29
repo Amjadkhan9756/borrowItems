@@ -115,23 +115,23 @@
       );
     };
 
-    const handleLiveTracking = () => {
-      setError("");
+    // const handleLiveTracking = () => {
+    //   setError("");
 
-      if (!isLiveTracking && !navigator.geolocation) {
-        setError("Your browser does not support location detection.");
-        return;
-      }
+    //   if (!isLiveTracking && !navigator.geolocation) {
+    //     setError("Your browser does not support location detection.");
+    //     return;
+    //   }
 
-      if (isLiveTracking) {
-        latestLivePosition.current = null;
-      } else {
-        addressRef.current = "";
-        setAddress("");
-      }
+    //   if (isLiveTracking) {
+    //     latestLivePosition.current = null;
+    //   } else {
+    //     addressRef.current = "";
+    //     setAddress("");
+    //   }
 
-      setIsLiveTracking((tracking) => !tracking);
-    };
+    //   setIsLiveTracking((tracking) => !tracking);
+    // };
 
     const handleManualAddress = () => {
       const selectedAddress = manualAddress.trim();
@@ -250,7 +250,7 @@
             {loading ? "Getting location..." : "Use current location"}
           </button>
 
-          <button
+          {/* <button
             type="button"
             onClick={handleLiveTracking}
             aria-pressed={isLiveTracking}
@@ -262,7 +262,7 @@
             }}
           >
             {isLiveTracking ? "Stop live location" : "Use live location"}
-          </button>
+          </button> */}
         </div>
 
         <div style={{ display: "grid", gap: "8px" }}>
