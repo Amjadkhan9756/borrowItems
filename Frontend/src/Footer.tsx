@@ -1,3 +1,4 @@
+
 import { Leaf } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -21,6 +22,7 @@ function Footer() {
                 BorrowItems
               </span>
             </Link>
+
             <p className="mt-5 text-sm leading-6 text-[#96a69f]">
               A community marketplace for sharing useful items conveniently,
               sustainably, and with less waste.
@@ -33,19 +35,13 @@ function Footer() {
             </h2>
             <ul className="mt-5 space-y-3.5 text-sm">
               <li>
-                <Link className="text-[#a8b5b0] transition-colors hover:text-[#edf5f2]" to="/items">
-                  Browse items
-                </Link>
+                <Link to="/items">Browse items</Link>
               </li>
               <li>
-                <Link className="text-[#a8b5b0] transition-colors hover:text-[#edf5f2]" to="/about">
-                  About us
-                </Link>
+                <Link to="/about">About us</Link>
               </li>
               <li>
-                <Link className="text-[#a8b5b0] transition-colors hover:text-[#edf5f2]" to="/additem">
-                  Share an item
-                </Link>
+                <Link to="/additem">Share an item</Link>
               </li>
             </ul>
           </nav>
@@ -56,19 +52,13 @@ function Footer() {
             </h2>
             <ul className="mt-5 space-y-3.5 text-sm">
               <li>
-                <Link className="text-[#a8b5b0] transition-colors hover:text-[#edf5f2]" to="/profile">
-                  My profile
-                </Link>
+                <Link to="/profile">My profile</Link>
               </li>
               <li>
-                <Link className="text-[#a8b5b0] transition-colors hover:text-[#edf5f2]" to="/youritems">
-                  My items
-                </Link>
+                <Link to="/youritems">My items</Link>
               </li>
               <li>
-                <Link className="text-[#a8b5b0] transition-colors hover:text-[#edf5f2]" to="/saved">
-                  Saved items
-                </Link>
+                <Link to="/saved">Saved items</Link>
               </li>
             </ul>
           </nav>
