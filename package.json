@@ -1,4 +1,11 @@
+
 {
+  "name": "borrow-items",
+  "private": true,
+  "scripts": {
+    "postinstall": "npm --prefix Backend ci --include=dev",
+    "start": "npm --prefix Backend start"
+  },
   "dependencies": {
     "leaflet": "^1.9.4",
     "react-leaflet": "^5.0.0"

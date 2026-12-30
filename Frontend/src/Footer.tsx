@@ -6,75 +6,68 @@ function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="borrow-footer bg-[#f7f6f1] px-4 pb-5 pt-10 sm:px-8 lg:px-10 lg:pb-6 lg:pt-12">
-      <div className="mx-auto mt-8 grid max-w-[1240px] gap-8 border-b border-[#dedfd5] pb-8 sm:grid-cols-2 lg:grid-cols-[1fr_0.65fr_0.65fr]">
-        <div className="max-w-sm">
-          <Link
-            to="/"
-            aria-label="BorrowItems home"
-            className="inline-flex items-center gap-2 text-xl font-semibold text-[#183e2e]"
-          >
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-[#254331] text-[#edf1e7]">
-              <Leaf className="h-4 w-4" aria-hidden="true" />
-            </span>
-            BorrowItems
-          </Link>
-          <p className="mt-4 text-sm leading-6 text-[#69766c]">
-            A community marketplace that makes sharing useful items convenient,
-            sustainable, and accessible.
-          </p>
+    <footer className="borrow-footer border-t border-[#1c302c] px-5 py-10 sm:px-8 lg:px-10 lg:py-12">
+      <div className="mx-auto max-w-[1240px]">
+        <div className="grid gap-10 pb-9 sm:grid-cols-2 lg:grid-cols-[1.7fr_0.75fr_0.75fr] lg:gap-12">
+          <div className="max-w-sm">
+            <Link
+              to="/"
+              aria-label="BorrowItems home"
+              className="inline-flex items-center gap-2.5"
+            >
+              <span className="grid h-9 w-9 place-items-center rounded-full border border-[#2b4a40] bg-[#14261f] text-[#55ddc1]">
+                <Leaf className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+              </span>
+              <span className="font-serif text-xl font-medium text-[#edf5f2]">
+                BorrowItems
+              </span>
+            </Link>
+
+            <p className="mt-5 text-sm leading-6 text-[#96a69f]">
+              A community marketplace for sharing useful items conveniently,
+              sustainably, and with less waste.
+            </p>
+          </div>
+
+          <nav aria-label="Explore links">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#55ddc1]">
+              Explore
+            </h2>
+            <ul className="mt-5 space-y-3.5 text-sm">
+              <li>
+                <Link to="/items">Browse items</Link>
+              </li>
+              <li>
+                <Link to="/about">About us</Link>
+              </li>
+              <li>
+                <Link to="/additem">Share an item</Link>
+              </li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Account links">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#55ddc1]">
+              Account
+            </h2>
+            <ul className="mt-5 space-y-3.5 text-sm">
+              <li>
+                <Link to="/profile">My profile</Link>
+              </li>
+              <li>
+                <Link to="/youritems">My items</Link>
+              </li>
+              <li>
+                <Link to="/saved">Saved items</Link>
+              </li>
+            </ul>
+          </nav>
         </div>
 
-        <nav aria-label="Explore links">
-          <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-[#526454]">
-            Explore
-          </h3>
-          <ul className="mt-4 space-y-3 text-sm">
-            <li>
-              <Link className="text-[#69766c] transition-colors hover:text-[#254331]" to="/items">
-                Browse items
-              </Link>
-            </li>
-            <li>
-              <Link className="text-[#69766c] transition-colors hover:text-[#254331]" to="/about">
-                About us
-              </Link>
-            </li>
-            <li>
-              <Link className="text-[#69766c] transition-colors hover:text-[#254331]" to="/additem">
-                Share an item
-              </Link>
-            </li>
-          </ul>
-        </nav>
-
-        <nav aria-label="Account links">
-          <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-[#526454]">
-            Account
-          </h3>
-          <ul className="mt-4 space-y-3 text-sm">
-            <li>
-              <Link className="text-[#69766c] transition-colors hover:text-[#254331]" to="/profile">
-                My profile
-              </Link>
-            </li>
-            <li>
-              <Link className="text-[#69766c] transition-colors hover:text-[#254331]" to="/youritems">
-                My items
-              </Link>
-            </li>
-            <li>
-              <Link className="text-[#69766c] transition-colors hover:text-[#254331]" to="/saved">
-                Saved items
-              </Link>
-            </li>
-          </ul>
-        </nav>
-      </div>
-
-      <div className="mx-auto flex max-w-[1240px] flex-col gap-2 pt-5 text-xs text-[#7a837b] sm:flex-row sm:items-center sm:justify-between">
-        <p>&copy; {currentYear} BorrowItems. All rights reserved.</p>
-        <p>Built for a more sustainable community.</p>
+        <div className="flex flex-col gap-3 border-t border-[#1c302c] pt-6 text-xs text-[#82928c] sm:flex-row sm:items-center sm:justify-between">
+          <p>&copy; {currentYear} BorrowItems. All rights reserved.</p>
+          <p>Built for a more sustainable community.</p>
+        </div>
       </div>
     </footer>
   );

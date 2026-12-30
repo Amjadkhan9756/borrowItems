@@ -1,3 +1,4 @@
+
 {
   "name": "borrow-items-backend",
   "version": "1.0.0",
@@ -6,6 +7,8 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
+    "postinstall": "npm run build",
+    "start": "node dist/server.js",
     "test": "tsx --test tests/auth.test.js"
   },
   "keywords": [],

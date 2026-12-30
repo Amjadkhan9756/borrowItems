@@ -1,13 +1,13 @@
-
-import Footer from './Footer.tsx';
+import { Order, } from './Allorder/Order.tsx';
+import { YourOrder } from './Allorder/YourOrder.tsx';
 import Navbar from './Navbars/Navbar.tsx';
+import SignOut from './pages/SingOut.tsx';
+import Footer from './Footer.tsx';
 import NewNavbar from './Navbars/NewNavbar.tsx';
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import Home from './pages/Home.tsx';
 import Chat from './pages/Chats.tsx';
 import CreateItems from './pages/CreateItems.tsx';
-import YourOrders from './pages/YourOrder.tsx';
-import SignOut from './pages/SingOut.tsx';
 import Login from './pages/Login.tsx';
 import Register from './pages/Register.tsx';
 import Sidebar from './Navbars/Sidebar.tsx';
@@ -29,7 +29,6 @@ import Printer from './component/Printer.tsx';
 import TV from './component/TV.tsx';
 import Other from './component/Other.tsx';
 import Saved from './pages/Saved.tsx';
-import Order from './pages/Order.tsx';
 import About from './pages/About.tsx';
 function MainLayout() {
   return (
@@ -62,13 +61,14 @@ function App() {
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
+          <Route path='/order' element={<Order/>}/>
+          <Route path='/yourorder' element={<YourOrder/>}/>
           <Route path="/home" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/items" element={<Home />} />
           <Route path="/chat" element={<Chat />} />
           <Route path="/createitems" element={<CreateItems />} />
           <Route path="/additem" element={<CreateItems />} />
-          <Route path="/yourorder" element={<YourOrders />} />
           <Route path="/signout" element={<SignOut onSignOut={handleSignOut} />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/youritems" element={<YourItems />} />
@@ -88,7 +88,6 @@ function App() {
           <Route path="/tv" element={<TV />} />
           <Route path="/other" element={<Other />} />
           <Route path="/saved" element={<Saved />} />
-          <Route path="/order" element={<Order />} />
         </Route>
 
         <Route path="/login" element={<Login onAuthenticated={handleAuthenticated} />} />
