@@ -1,6 +1,7 @@
 .env
 .env.local
 .env.example
+!Frontend/.env.example
 node_modules
 node_modules
 Backend/dist/
