@@ -10,7 +10,7 @@ const pages = [
   { name: "Camera", to: "/camera" },
   { name: "Headphone", to: "/headphone" },
   { name: "Watch", to: "/watch" },
-  { name: "charger", to: "/charger" },
+  { name: "Charger", to: "/charger" },
   { name: "PC", to: "/pc" },
   { name: "Printer", to: "/printer" },
   { name: "TV", to: "/tv" },
