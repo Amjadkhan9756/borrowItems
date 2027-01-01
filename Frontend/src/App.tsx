@@ -6,7 +6,6 @@ import Footer from './Footer.tsx';
 import NewNavbar from './Navbars/NewNavbar.tsx';
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import Home from './pages/Home.tsx';
-import Chat from './pages/Chats.tsx';
 import CreateItems from './pages/CreateItems.tsx';
 import Login from './pages/Login.tsx';
 import Register from './pages/Register.tsx';
@@ -66,7 +65,6 @@ function App() {
           <Route path="/home" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/items" element={<Home />} />
-          <Route path="/chat" element={<Chat />} />
           <Route path="/createitems" element={<CreateItems />} />
           <Route path="/additem" element={<CreateItems />} />
           <Route path="/signout" element={<SignOut onSignOut={handleSignOut} />} />
