@@ -2,7 +2,6 @@
 import axios from 'axios';
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { NavLink } from 'react-router-dom';
-import React from 'react';
 type ProfileData = {
   id: string;
   name: string;
