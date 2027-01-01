@@ -14,8 +14,8 @@ const css = `
 }
 .ticket {
   width: min(100%, 380px);
-  background: var(--paper);
-  color: var(--ink);
+  background: black;
+  color: white;
   padding: 36px 30px 48px;
   /* torn receipt edge */
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 20px 100%;
